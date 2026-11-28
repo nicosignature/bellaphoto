@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bella Photo — Ensaio a partir da sua selfie</title>
+<meta name="description" content="Você manda uma selfie e a Bella Photo cria um ensaio fotográfico profissional no universo que você imaginar.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF4E8}
+a{color:#7A1023}a:hover{color:#4E0815}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;box-sizing:border-box}
+.card{background:#FFFDF8;border:1px solid #EAD9BF;border-radius:20px;box-sizing:border-box}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+@keyframes bpRise{0%{transform:translateY(0) scale(.5) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-170px) scale(1.1) rotate(18deg);opacity:0}}
+.bp-rise{position:absolute;animation:bpRise 4.8s ease-out infinite;opacity:0;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.bp-rise{display:none}}
+a:focus-visible,button:focus-visible{outline:3px solid #D3213C;outline-offset:3px}
+@media (max-width:720px){.nav-link{display:none}}
+@media (max-width:480px){.ba-arrow{display:none}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@supports (overflow:clip){#topo{overflow:visible !important;overflow-x:clip !important}}
+.bp-builder{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.bp-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.bp-sum{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5}
+
+.bp-chip:hover,.bp-slot:hover{filter:brightness(.97)}
+@media (max-width:899px){.bp-hide-sm{display:none}}
+@media (min-width:900px){.bp-builder{grid-template-columns:minmax(0,1fr) 340px}.bp-sum{top:24px;bottom:auto}}
+@media (min-width:1120px){.bp-chips{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.bp-ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px 20px;align-items:start}
+.bp-tabs{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;padding:2px}
+.bp-tabs::-webkit-scrollbar,.bp-track::-webkit-scrollbar{display:none}
+.bp-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;gap:24px}
+.bp-page{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.bp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media (max-width:980px){.bp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.bp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bp-grid h3{font-size:16px !important}.bp-grid p{font-size:13px !important}.bp-arrows{display:none !important}}
+.bp-card{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:50% 50%;position:relative}
+.bp-card>button img{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){.bp-card:hover>button img{transform:scale(1.03)}}
+.bp-card:active{transform:scale(.985)}
+.bp-sheen{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;mix-blend-mode:screen;transform:translateX(-130%) skewX(-8deg);background:linear-gradient(105deg,rgba(242,198,109,0) 30%,rgba(242,198,109,.35) 44%,rgba(255,244,214,.85) 50%,rgba(242,198,109,.35) 56%,rgba(242,198,109,0) 70%)}
+@keyframes bpSheen{0%{opacity:0;transform:translateX(-130%) skewX(-8deg)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(130%) skewX(-8deg)}}
+@keyframes bpGlow{0%{box-shadow:0 0 0 0 rgba(242,198,109,0),0 0 0 rgba(184,134,47,0)}30%{box-shadow:0 0 0 2px rgba(242,198,109,.95),0 14px 36px rgba(184,134,47,.35)}100%{box-shadow:0 0 0 0 rgba(242,198,109,0),0 0 0 rgba(184,134,47,0)}}
+@keyframes bpChip{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.bp-fresh{animation:bpGlow 1.4s cubic-bezier(.22,.61,.36,1) both}
+.bp-fresh .bp-sheen{animation:bpSheen 1.1s cubic-bezier(.22,.61,.36,1) .18s both}
+.bp-fresh .bp-chip{animation:bpChip .7s cubic-bezier(.22,.61,.36,1) .35s both}
+.bp-live{display:inline-flex;align-items:center;gap:6px;color:#8A6320;font-weight:700}
+.bp-live i{width:7px;height:7px;border-radius:50%;background:#C9973A;display:inline-block;animation:bpDot 2.4s ease-in-out infinite}
+@keyframes bpDot{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.bp-fresh,.bp-fresh .bp-sheen,.bp-fresh .bp-chip,.bp-live i{animation:none}.bp-card>button img{transition:none}}
+.bp-mq{display:flex;flex-direction:column;gap:20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.bp-row{overflow:hidden;padding:6px 0}
+.bp-belt{display:flex;width:max-content;animation:bpBelt 60s linear infinite;will-change:transform}
+.bp-belt.rev{animation-direction:reverse}
+@keyframes bpBelt{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.bp-item{flex:none;width:240px;padding-right:20px;box-sizing:content-box}
+.bp-mq:hover .bp-belt,.bp-mq:focus-within .bp-belt,.bp-mq.bp-paused .bp-belt,.bp-row:active .bp-belt{animation-play-state:paused}
+.bp-card>button img{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){.bp-card:hover{box-shadow:0 18px 40px rgba(42,18,24,.18)}.bp-card:hover>button img{transform:scale(1.05)}}
+@media (max-width:640px){.bp-item{width:168px;padding-right:12px}.bp-mq{gap:12px}.bp-ba{font-size:11px !important;padding:6px 9px !important}.bp-item h3{font-size:14px !important}}
+@media (prefers-reduced-motion: reduce){.bp-belt{animation:none}.bp-row{overflow-x:auto}.bp-dup{display:none}}
+.bp-igb{animation:bpIgFloat 3.2s ease-in-out infinite;transition:box-shadow .25s}
+.bp-igb:hover{animation-play-state:paused;box-shadow:0 18px 40px rgba(78,8,21,.35) !important}
+@keyframes bpIgFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@media (max-width:640px){.bp-igb{right:0 !important;top:8px !important;padding:8px 10px 8px 8px !important;gap:8px !important}.bp-igb>span:first-child{width:32px !important;height:32px !important}}
+@media (prefers-reduced-motion: reduce){.bp-igb{animation:none}}
+.bp-dream{display:flex;flex-direction:column;gap:28px;padding:clamp(28px,5vw,56px);border-radius:32px;background:#4E0815;box-shadow:0 30px 60px rgba(78,8,21,.25);position:relative;overflow:hidden}
+.bp-dream::before{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(242,198,109,.22),rgba(242,198,109,0) 65%);pointer-events:none}
+.bp-dream>*{position:relative}
+.bp-dream-box{display:flex;flex-direction:column;gap:14px;max-width:820px;width:100%;margin:0 auto;box-sizing:border-box;padding:24px;border-radius:24px;background:#FBF4E8}
+.bp-dream-box textarea:focus{outline:none;border-color:#B8862F !important;box-shadow:0 0 0 4px rgba(242,198,109,.35)}
+.bp-dchip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9B9A0;background:#FFFFFF;color:#4E0815;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+.bp-dchip:hover{background:#F6DDE2;transform:translateY(-1px)}
+@media (max-width:640px){.bp-dream{border-radius:24px}.bp-dream-box{padding:16px}.bp-dream-box .btn{align-self:stretch !important}}
+.bp-rot{display:inline-grid;vertical-align:top;font-style:italic;color:#D3213C}
+.bp-ph{grid-area:1/1;position:relative;padding-bottom:.08em;text-wrap:balance}
+.bp-ph::after{content:"";position:absolute;left:0;bottom:-.02em;height:3px;width:min(100%,6em);border-radius:2px;background:linear-gradient(90deg,#B8862F,#F2C66D);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.4,0,1,1)}
+.bp-ph.on::after{transform:scaleX(1);transition:transform .5s cubic-bezier(.16,1,.3,1) .25s}
+.bp-ph.out::after{transform-origin:right}
+.bp-w{display:inline-block;margin-right:.24em;opacity:0;transform:translateY(.45em);filter:blur(8px);transition:opacity .3s cubic-bezier(.4,0,1,1),transform .3s cubic-bezier(.4,0,1,1),filter .3s cubic-bezier(.4,0,1,1)}
+.bp-ph.out .bp-w{transform:translateY(-.3em);filter:blur(6px);transition-delay:0s !important}
+.bp-ph.on .bp-w{opacity:1;transform:none;filter:blur(0);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1),filter .55s cubic-bezier(.16,1,.3,1)}
+.bp-rotmeta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:-6px}
+.bp-rottags{display:inline-grid}
+.bp-rtag{grid-area:1/1;align-self:center;justify-self:start;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8A6320;border:1px solid #B8862F;border-radius:999px;padding:7px 12px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.bp-rtag.on{opacity:1}
+.bp-thumbs{display:inline-grid}
+.bp-tset{grid-area:1/1;display:flex;gap:8px}
+.bp-tset img{width:48px;height:60px;object-fit:cover;object-position:center 25%;border-radius:8px;border:1px solid #B8862F;display:block;opacity:0;transform:scale(1.04);transition:opacity .35s,transform .35s;transition-delay:0s !important}
+.bp-tset.on img{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
+@media (max-width:640px){.bp-w{filter:none}.bp-ph.out .bp-w{filter:none}.bp-tset img{width:40px;height:50px}}
+@media (prefers-reduced-motion: reduce){.bp-w,.bp-ph.out .bp-w,.bp-ph.on .bp-w{transform:none !important;filter:none !important;transition:opacity .2s !important}.bp-ph::after{transition:none !important}.bp-tset img{transition:opacity .2s !important;transform:none !important}}
+.bp-tick{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);margin:0 calc(-1*clamp(28px,5vw,56px))}
+.bp-tick-in{display:flex;width:max-content;align-items:center;gap:22px;animation:bpBelt 70s linear infinite;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,2.4vw,28px);color:#F3DCE0;white-space:nowrap}
+.bp-tick-in i{font-style:normal;color:#F2C66D;font-size:14px}
+.bp-ig2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:8px}
+.bp-ig2-ring{width:84px;height:84px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#F2C66D,#D3213C,#B8862F,#F2C66D)}
+.bp-ig2-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #4E0815;box-sizing:border-box}
+.bp-ig2-handle{font-size:clamp(26px,3.4vw,40px);font-style:italic;font-weight:700;color:#FBF4E8;line-height:1.1}
+.bp-ig2-txt{margin:0;max-width:480px;font-size:17px;line-height:1.55;color:#F3DCE0}
+.bp-ig2-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
+.bp-ig2-main,.bp-ig2-sec{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s,background .25s}
+.bp-ig2-main{background:#F2C66D;color:#4E0815;box-shadow:0 10px 30px rgba(242,198,109,.25)}
+.bp-ig2-main:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(242,198,109,.35)}
+.bp-ig2-sec{border:1px solid rgba(242,198,109,.55);color:#FBF4E8}
+.bp-ig2-sec:hover{background:rgba(242,198,109,.1)}
+@media (max-width:640px){.bp-ig2-btns{flex-direction:column;align-self:stretch}.bp-ig2-main,.bp-ig2-sec{justify-content:center}}
+@media (prefers-reduced-motion: reduce){.bp-tick-in{animation:none}}
+.bp-sum{display:flex;flex-direction:column;gap:18px;padding:26px;border-radius:28px;background:#4E0815;color:#FBF4E8;box-shadow:0 24px 50px rgba(78,8,21,.28);overflow:hidden}
+.bp-sum-top{display:flex;flex-direction:column;gap:6px}
+.bp-sum-kick{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F2C66D}
+.bp-sum-title{font-size:28px;line-height:1.1;font-style:italic;color:#FBF4E8}
+.bp-sum-count{font-size:14px;color:#F3DCE0}
+.bp-sum-bar{display:block;height:6px;border-radius:999px;background:rgba(251,244,232,.15);overflow:hidden;margin-top:4px}
+.bp-sum-bar>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#B8862F,#F2C66D);transition:width .5s cubic-bezier(.16,1,.3,1)}
+.bp-sum-cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 18px;white-space:nowrap;border-radius:999px;background:#F2C66D;color:#4E0815;font-weight:700;font-size:16px;text-decoration:none;text-align:center;box-shadow:0 10px 30px rgba(242,198,109,.25);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.bp-sum-cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(242,198,109,.38)}
+.bp-sum-cta-s{display:none}
+.bp-sum-short{display:none;font-size:13px;font-weight:700;color:#FBF4E8;white-space:nowrap}
+.bp-sum-notes{display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.45;color:#F3DCE0}
+@media (max-width:899px){.bp-sum{flex-direction:row;align-items:center;gap:12px;padding:12px 12px 12px 18px;border-radius:999px;box-shadow:0 14px 34px rgba(42,18,24,.35)}.bp-sum-top{flex:1;min-width:0;gap:2px}.bp-sum-kick,.bp-sum-title,.bp-sum-notes{display:none}.bp-sum-count{display:none}.bp-sum-short{display:block}.bp-sum-bar{margin-top:2px}.bp-sum-cta{flex:none;min-height:48px;padding:0 18px;font-size:15px}.bp-sum-cta-l{display:none}.bp-sum-cta-s{display:inline}}
+.bp-socials{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px;padding-top:22px;border-top:1px solid rgba(242,198,109,.2);align-self:stretch}
+.bp-socials-t{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F2C66D}
+.bp-socials-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.bp-socials-row a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 14px;border-radius:16px;background:rgba(251,244,232,.06);border:1px solid rgba(242,198,109,.25);color:#FBF4E8;text-decoration:none;text-align:left;transition:background .2s,transform .2s}
+.bp-socials-row a:hover{background:rgba(242,198,109,.12);transform:translateY(-2px)}
+.bp-socials-row a svg{color:#F2C66D;flex:none}
+.bp-socials-row a span{display:flex;flex-direction:column;font-size:13px;line-height:1.25;color:#F3DCE0}
+.bp-socials-row a b{font-size:14px;color:#FBF4E8}
+@media (max-width:640px){.bp-socials-row{flex-direction:column;align-self:stretch}.bp-socials-row a{justify-content:flex-start}}
+</style>
+
+<style>html,body{margin:0}#app{min-height:100vh}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl"><x-dc>
+
+<div id="topo" style="font-family:'DM Sans',system-ui,sans-serif;color:#2A1218;background:#FBF4E8;width:100%;overflow:hidden">
+
+<!-- faixa de oferta -->
+<div style="background:#4E0815;color:#FBF4E8;text-align:center;padding:12px 16px;font-size:14px;letter-spacing:0.02em">
+<strong style="color:#F2C66D">BLACK FRIDAY BELLA</strong> · Feche seu ensaio até domingo, 29/11, e ganhe foto de perfil + versões pra stories · <a href="#oferta" style="color:#FBF4E8;font-weight:700">Montar meu ensaio</a>
+</div>
+
+<!-- topo -->
+<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:20px;padding-bottom:20px">
+<a href="#topo" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#7A1023">
+<img src="b6f8deb4c765c7a0efa7be3222fc9fe4.jpg" alt="" style="width:52px;height:52px;border-radius:50%;object-fit:cover">
+<span class="serif" style="font-size:26px;font-weight:700;font-style:italic">Bella Photo</span>
+</a>
+<nav style="display:flex;gap:28px;flex-wrap:wrap;align-items:center;font-size:15px;font-weight:500">
+<a href="#como" class="nav-link" style="color:#2A1218;text-decoration:none">Como funciona</a>
+<a href="#temas" class="nav-link" style="color:#2A1218;text-decoration:none">Temas</a>
+<a href="#oferta" class="nav-link" style="color:#2A1218;text-decoration:none">Monte o seu</a>
+<a href="#faq" class="nav-link" style="color:#2A1218;text-decoration:none">Dúvidas</a>
+<a href="#oferta" class="btn" style="background:#7A1023;color:#FBF4E8;min-height:44px;padding:0 22px;font-size:15px">Quero meu ensaio</a>
+</nav>
+</header>
+
+<!-- hero -->
+<section class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-top:40px;padding-bottom:88px">
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<span style="align-self:flex-start;background:#F6DDE2;color:#7A1023;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px">Estúdio fotográfico 100% digital</span>
+<h1 class="serif" onPointerEnter="{{ rotPause }}" onPointerLeave="{{ rotResume }}" style="margin:0;font-size:clamp(40px,5.4vw,68px);line-height:1.08;color:#4E0815;font-weight:700"><span class="sr-only">Você manda uma selfie. A gente entrega o ensaio que você imaginar: capa de revista, viagem, outra época, um universo paralelo.</span><span aria-hidden="true">Você manda <em style="color:#D3213C">uma selfie.</em><br>A gente entrega<br><span class="bp-rot"><sc-for list="{{ rotPhrases }}" as="ph" hint-placeholder-count="1"><span class="bp-ph {{ ph.cls }}"><sc-for list="{{ ph.words }}" as="w" hint-placeholder-count="4"><span class="bp-w" style="transition-delay:{{ w.d }}">{{ w.t }}</span></sc-for></span></sc-for></span></span></h1>
+<div class="bp-rotmeta" aria-hidden="true">
+<span class="bp-rottags"><sc-for list="{{ rotPhrases }}" as="ph" hint-placeholder-count="1"><span class="bp-rtag {{ ph.cls }}">{{ ph.tag }}</span></sc-for></span>
+<span class="bp-thumbs"><sc-for list="{{ rotPhrases }}" as="ph" hint-placeholder-count="1"><span class="bp-tset {{ ph.cls }}"><sc-for list="{{ ph.thumbs }}" as="th" hint-placeholder-count="3"><img src="{{ th.src }}" alt="" loading="lazy" decoding="async" style="transition-delay:{{ th.d }}"></sc-for></span></sc-for></span>
+</div>
+<p style="margin:0;font-size:19px;line-height:1.6;color:#5C3A41;max-width:560px">Sem estúdio, sem fotógrafo, sem vergonha da câmera. Com uma única selfie, criamos um ensaio profissional com o seu rosto — no cenário que você sonhar. Pra você, pra presentear ou pra eternizar quem você ama.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap">
+<a href="#oferta" class="btn" style="background:#7A1023;color:#FBF4E8">Quero meu ensaio dos sonhos
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#temas" class="btn" style="background:transparent;color:#7A1023;border:2px solid #B8862F">Ver os temas</a>
+</div>
+<div style="display:flex;gap:28px;flex-wrap:wrap;font-size:15px;color:#5C3A41;padding-top:8px">
+<span style="display:flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8862F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Entrega em até 1 hora</span>
+<span style="display:flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8862F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fotos em alta resolução</span>
+<span style="display:flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8862F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Revisado à mão pela nossa equipe</span>
+<span style="display:flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8862F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Orçamento pelo Direct, sem compromisso</span>
+</div>
+</div>
+<div style="flex:1 1 400px;min-width:0;display:flex;justify-content:center;position:relative">
+<div style="position:relative;width:100%;max-width:480px">
+<video ref="{{ heroRef }}" src="d14c13b7512e8c1cf6deafe7f10bb6f1.mp4" poster="f4f98444ccc580fd5de7f2a49f7d2973.jpg" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" aria-label="Logo da Bella Photo: o gato-modelo de camisa florida tirando uma selfie" style="display:block;width:100%;aspect-ratio:1/1;border-radius:50%;object-fit:cover;background:#7A1023;box-shadow:0 30px 60px rgba(78,8,21,0.25)"></video>
+
+<div class="card" style="position:absolute;left:-12px;bottom:36px;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 30px rgba(78,8,21,0.15)">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7A1023" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+<div><div style="font-weight:700;font-size:15px">1 selfie</div><div style="font-size:13px;color:#5C3A41">vira um ensaio inteiro</div></div>
+</div>
+<a class="card bp-igb" href="https://www.instagram.com/bellaphoto.oficial/" target="_blank" rel="noopener" aria-label="Seguir a Bella Photo no Instagram, @bellaphoto.oficial" style="position:absolute;right:-8px;top:28px;padding:12px 16px 12px 12px;background:#7A1023;border-color:#7A1023;color:#FBF4E8;box-shadow:0 12px 30px rgba(78,8,21,0.25);display:flex;align-items:center;gap:12px;text-decoration:none">
+<span style="flex:none;width:40px;height:40px;border-radius:12px;background:#F2C66D;color:#7A1023;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"/></svg></span>
+<span style="display:flex;flex-direction:column;gap:2px">
+<span class="serif" style="font-size:18px;font-style:italic;font-weight:700;line-height:1.1">Siga a Bella</span>
+<span style="font-size:13px;color:#F6DDE2">@bellaphoto.oficial</span>
+</span>
+<span style="flex:none;margin-left:4px;background:#F2C66D;color:#4E0815;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px">Seguir</span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- como funciona -->
+<section id="como" style="background:#FFFDF8;border-top:1px solid #EAD9BF;border-bottom:1px solid #EAD9BF;padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+<span style="color:#8A6320;font-weight:700;letter-spacing:0.12em;font-size:13px;text-transform:uppercase">Como funciona</span>
+<h2 class="serif" style="margin:0;font-size:clamp(32px,4vw,48px);color:#4E0815">Simples como tirar uma selfie</h2>
+<p style="margin:0;font-size:18px;color:#5C3A41;max-width:620px;line-height:1.6">Três passos, do sofá de casa. Em até 1 hora, o ensaio chega no seu celular.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px">
+<div class="card" style="padding:32px;display:flex;flex-direction:column;gap:14px">
+<span class="serif" style="font-size:56px;line-height:1;color:#D3213C;font-style:italic;font-weight:700">1</span>
+<h3 style="margin:0;font-size:22px;color:#4E0815">Envie sua selfie</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#5C3A41">Uma foto do seu rosto, de frente, com boa luz. Pode ser do celular mesmo. A gente te manda um guia rapidinho de como tirar a foto ideal.</p>
+</div>
+<div class="card" style="padding:32px;display:flex;flex-direction:column;gap:14px">
+<span class="serif" style="font-size:56px;line-height:1;color:#D3213C;font-style:italic;font-weight:700">2</span>
+<h3 style="margin:0;font-size:22px;color:#4E0815">Escolha o tema</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#5C3A41">Executiva em Nova York, princesa num castelo, capa de revista, viagem a Paris… ou descreva o cenário dos seus sonhos e a gente cria.</p>
+</div>
+<div class="card" style="padding:32px;display:flex;flex-direction:column;gap:14px">
+<span class="serif" style="font-size:56px;line-height:1;color:#D3213C;font-style:italic;font-weight:700">3</span>
+<h3 style="margin:0;font-size:22px;color:#4E0815">Receba e brilhe</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#5C3A41">Em até 1 hora suas 5 fotos chegam no Direct e no e-mail, em alta resolução, prontas pra postar, imprimir ou presentear.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- temas -->
+<section id="temas" class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:44px">
+<div style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">
+<span style="color:#8A6320;font-weight:700;letter-spacing:0.12em;font-size:13px;text-transform:uppercase">Temas</span>
+<h2 class="serif" style="margin:0;font-size:clamp(32px,4vw,48px);color:#4E0815">Aqui, <em style="color:#D3213C">a imaginação é o limite</em></h2>
+<p style="margin:0;font-size:18px;color:#5C3A41;max-width:640px;line-height:1.6">Escolha entre nossos temas favoritos ou peça o seu, e misture quantos quiser nas 5 fotos do seu ensaio. Se dá pra sonhar, dá pra fotografar.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:10px">
+<div role="tablist" aria-label="Coleções de temas" class="bp-tabs">
+<sc-for list="{{ cols }}" as="col" hint-placeholder-count="6">
+<button type="button" role="tab" aria-selected="{{ col.selected }}" onClick="{{ col.go }}" style="flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:{{ col.border }};background:{{ col.bg }};color:{{ col.fg }};font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap">{{ col.name }}</button>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px;flex:none" class="bp-arrows">
+<button type="button" onClick="{{ colPrev }}" aria-label="Coleção anterior" style="width:44px;height:44px;border-radius:50%;border:1px solid #EAD9BF;background:#FFFDF8;color:#7A1023;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" onClick="{{ colNext }}" aria-label="Próxima coleção" style="width:44px;height:44px;border-radius:50%;border:0;background:#7A1023;color:#FBF4E8;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+<p style="margin:0;font-size:15px;color:#5C3A41;text-align:center"><span class="bp-live"><i aria-hidden="true"></i>{{ beltCount }}</span> · {{ colTagline }} <span style="color:#8A6320;font-weight:700">· toque numa foto pra ver o antes e depois</span></p>
+<div class="bp-mq {{ mqCls }}">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="2">
+<div class="bp-row">
+<div class="bp-belt {{ r.dir }}" style="animation-duration:{{ r.dur }}">
+<sc-for list="{{ r.items }}" as="t" hint-placeholder-count="10">
+<div class="bp-item {{ t.dupCls }}" aria-hidden="{{ t.hide }}">
+<div class="card bp-card" style="overflow:hidden;display:flex;flex-direction:column;height:100%">
+<button type="button" onClick="{{ t.open }}" tabindex="{{ t.tab }}" aria-label="Ver antes e depois: {{ t.title }}" style="position:relative;display:block;width:100%;aspect-ratio:3/4;background:{{ t.bg }};overflow:hidden;border:0;padding:0;margin:0;cursor:pointer">
+<sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}">
+<img src="{{ t.img }}" alt="{{ t.alt }}" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+</sc-if>
+<span class="bp-chip" style="position:absolute;left:10px;top:10px;z-index:2;background:rgba(42,18,24,0.66);color:#F2C66D;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px">{{ t.colName }}</span>
+<span class="bp-ba" style="position:absolute;left:10px;bottom:10px;z-index:2;display:flex;align-items:center;gap:6px;background:rgba(251,244,232,0.94);color:#7A1023;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M5 8l-3 4 3 4M19 8l3 4-3 4"/></svg>Antes e depois</span>
+</button>
+<div style="padding:14px 16px">
+<h3 style="margin:0;font-size:17px;line-height:1.3;color:#4E0815">{{ t.title }}</h3>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<p style="margin:-24px 0 0;font-size:13px;color:#6B4A50;text-align:center">Imagens ilustrativas dos temas, criadas pela Bella Photo.</p>
+<div class="card" style="padding:28px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;background:#F6DDE2;border-color:#F0C4CE">
+<div style="display:flex;flex-direction:column;gap:6px;flex:1 1 420px;min-width:0">
+<strong class="serif" style="font-size:26px;color:#4E0815;font-style:italic">Tema sob medida</strong>
+<span style="font-size:16px;color:#5C3A41;line-height:1.55">Quer ser astronauta, sereia, rainha do baile ou estrela de Hollywood? Descreva a cena e a gente cria. O tema sob medida pode ocupar uma, algumas ou as 5 fotos do seu ensaio.</span>
+</div>
+<a href="#oferta" class="btn" style="background:#7A1023;color:#FBF4E8">Criar meu tema sob medida</a>
+</div>
+</section>
+
+<!-- antes e depois -->
+<section style="background:#4E0815;color:#FBF4E8;padding:96px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:56px">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<span style="color:#F2C66D;font-weight:700;letter-spacing:0.12em;font-size:13px;text-transform:uppercase">Antes e depois</span>
+<h2 class="serif" style="margin:0;font-size:clamp(32px,4vw,50px);line-height:1.1">Da câmera frontal<br><em style="color:#F2C66D">pra capa de revista</em></h2>
+<p style="margin:0;font-size:18px;line-height:1.65;color:#F3DCE0">É você — o seu rosto, o seu sorriso, o seu jeito. Só que com a luz, a produção e o cenário que um ensaio de milhares de reais teria. A selfie vai, e volta a foto que você vai querer emoldurar.</p>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px">
+<li style="display:flex;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2C66D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fiel aos seus traços</li>
+<li style="display:flex;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2C66D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Revisado à mão, foto por foto</li>
+<li style="display:flex;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2C66D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pronto pra post, stories, LinkedIn e impressão</li>
+</ul>
+</div>
+<div style="flex:1 1 440px;min-width:0;display:flex;gap:16px;align-items:center">
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px;align-items:center">
+<div style="position:relative;width:100%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:2px solid #A9596A;box-sizing:border-box"><img src="{{ ba.before }}" alt="Selfie simples de celular, tirada no carro" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+<span style="font-size:14px;color:#F3DCE0">Antes</span>
+</div>
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F2C66D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+<div style="flex:1.3 1 0;min-width:0;display:flex;flex-direction:column;gap:10px;align-items:center">
+<div style="position:relative;width:100%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:3px solid #F2C66D;box-sizing:border-box"><img src="{{ ba.after }}" alt="{{ ba.alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+<span style="font-size:14px;color:#F2C66D;font-weight:700">Depois</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- para quem -->
+<section class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:40px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+<span style="color:#8A6320;font-weight:700;letter-spacing:0.12em;font-size:13px;text-transform:uppercase">Pra quem é</span>
+<h2 class="serif" style="margin:0;font-size:clamp(32px,4vw,48px);color:#4E0815">Todo mundo merece uma foto <em style="color:#D3213C">de cinema</em></h2>
+</div>
+<p style="margin:-16px auto 0;font-size:18px;color:#5C3A41;max-width:640px;line-height:1.6;text-align:center">20 ideias pra se presentear, surpreender quem você ama ou guardar uma memória.</p>
+<div class="bp-ideas">
+<sc-for list="{{ ideaGroups }}" as="g" hint-placeholder-count="5">
+<div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+<h3 class="serif" style="margin:0;font-size:22px;font-style:italic;color:#7A1023">{{ g.title }}</h3>
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+<div class="card" style="padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+<span style="flex:none;width:40px;height:40px;border-radius:12px;background:#F6DDE2;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A1023" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ it.icon }}"/></svg></span>
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+<strong style="font-size:16px;color:#4E0815">{{ it.title }}</strong>
+<span style="font-size:14px;line-height:1.5;color:#5C3A41">{{ it.desc }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- mascote -->
+<section aria-labelledby="mascote-titulo" style="background:#F6DDE2;padding:88px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:56px">
+<div style="flex:1 1 360px;min-width:0;display:flex;justify-content:center">
+<div style="position:relative;width:100%;max-width:400px">
+<video ref="{{ vref }}" src="{{ vid.src }}" poster="{{ vid.poster }}" onEnded="{{ vnext }}" autoPlay="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" preload="auto" aria-label="{{ vid.aria }}" style="width:100%;aspect-ratio:3/4;border-radius:28px;object-fit:cover;background:#FFFFFF;border:6px solid #FFFDF8;box-sizing:border-box;box-shadow:0 24px 50px rgba(78,8,21,0.22);display:block"></video>
+<button type="button" data-vtoggle="" onClick="{{ toggleVideo }}" aria-label="{{ vLabel }}" style="position:absolute;right:16px;top:16px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(42,18,24,0.6);color:#FBF4E8;cursor:pointer;display:flex;align-items:center;justify-content:center">
+<sc-if value="{{ vPlaying }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></sc-if>
+<sc-if value="{{ vStopped }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg></sc-if>
+</button>
+<svg class="bp-rise" aria-hidden="true" width="26" height="24" viewBox="0 0 24 22" style="left:4%;top:55%;animation-delay:0s"><path d="M12 21s-8-5-10.5-10A5.5 5.5 0 0 1 12 4.5 5.5 5.5 0 0 1 22.5 11C20 16 12 21 12 21z" fill="#D3213C"/></svg>
+<svg class="bp-rise" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="left:18%;top:30%;animation-delay:1.2s"><g fill="#B8862F"><ellipse cx="12" cy="16" rx="5.5" ry="4.5"/><circle cx="5" cy="10" r="2.4"/><circle cx="9.5" cy="5.5" r="2.4"/><circle cx="14.5" cy="5.5" r="2.4"/><circle cx="19" cy="10" r="2.4"/></g></svg>
+<svg class="bp-rise" aria-hidden="true" width="18" height="16" viewBox="0 0 24 22" style="left:86%;top:60%;animation-delay:2.1s"><path d="M12 21s-8-5-10.5-10A5.5 5.5 0 0 1 12 4.5 5.5 5.5 0 0 1 22.5 11C20 16 12 21 12 21z" fill="#F4A6B8"/></svg>
+<svg class="bp-rise" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="left:76%;top:35%;animation-delay:3.3s"><g fill="#D3213C"><ellipse cx="12" cy="16" rx="5.5" ry="4.5"/><circle cx="5" cy="10" r="2.4"/><circle cx="9.5" cy="5.5" r="2.4"/><circle cx="14.5" cy="5.5" r="2.4"/><circle cx="19" cy="10" r="2.4"/></g></svg>
+<span style="position:absolute;left:-14px;bottom:28px;background:#7A1023;color:#FBF4E8;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(78,8,21,0.2)">{{ vid.badge }}</span>
+<div style="position:absolute;left:0;right:0;bottom:-30px;display:flex;justify-content:center;gap:8px" aria-hidden="true">
+<sc-for list="{{ vdots }}" as="d" hint-placeholder-count="4"><span style="width:{{ d.w }};height:8px;border-radius:999px;background:{{ d.bg }}"></span></sc-for>
+</div>
+</div>
+</div>
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<span style="color:#7A1023;font-weight:700;letter-spacing:0.12em;font-size:13px;text-transform:uppercase">Conheça nosso modelo</span>
+<h2 id="mascote-titulo" class="serif" style="margin:0;font-size:clamp(32px,4vw,48px);line-height:1.1;color:#4E0815">Até o gato da casa <em style="color:#D3213C">ganhou ensaio.</em></h2>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#5C3A41">Ele é o rosto da Bella Photo e o cliente mais exigente que já tivemos. Mandou uma foto só e virou modelo de estúdio, astronauta e rei da pista. Se deu certo com ele, imagina com você.</p>
+<a href="#oferta" class="btn" style="align-self:flex-start;background:#7A1023;color:#FBF4E8">Quero o meu também!</a>
+</div>
+</div>
+</section>
+
+<!-- oferta -->
+<section id="oferta" style="background:#FFFDF8;border-top:1px solid #EAD9BF;padding:96px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:44px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+<span style="background:#D3213C;color:#FFFFFF;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:8px 16px;border-radius:999px">Black Friday · Bônus exclusivo até domingo, 29/11</span>
+<h2 class="serif" style="margin:0;font-size:clamp(32px,4vw,50px);color:#4E0815">Monte o seu ensaio</h2>
+<p style="margin:0;font-size:18px;color:#5C3A41;max-width:620px;line-height:1.6">Escolha os temas das suas 5 fotos (ou decida com a gente no Direct). A gente cria, você se emociona, e as fotos ficam pra sempre.</p>
+</div>
+<div class="card" style="padding:28px;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;background:#7A1023;border-color:#7A1023;color:#FBF4E8">
+<div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#F2C66D">Orçamento sob medida</span>
+<span class="serif" style="font-size:clamp(40px,5vw,56px);font-weight:700;line-height:1">Feito pra você</span>
+<span style="font-size:16px;color:#F3DCE0">Cada ensaio é único, por isso o orçamento também. Monte aqui e receba o seu no Direct, sem compromisso.</span>
+<span style="font-size:14px;color:#F3DCE0">Pix ou cartão, só depois de confirmar os temas com a gente no Direct.</span>
+</div>
+<div style="flex:2 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-size:16px;line-height:1.6;color:#FBF4E8">Você decide o que vai em cada uma das 5 fotos: tudo de um tema só ou uma mistura (2 de realeza, 2 de viagem e 1 de Natal, por exemplo). Tema sob medida também entra. Quer mais fotos? Adicione outro ensaio de 5 fotos.</p>
+<ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 20px;font-size:15px">
+<li style="display:flex;gap:8px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2C66D" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>5 fotos em alta resolução por ensaio</li>
+<li style="display:flex;gap:8px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2C66D" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Temas à sua escolha: um só ou misturados</li>
+<li style="display:flex;gap:8px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2C66D" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Cada foto revisada à mão pela nossa equipe</li>
+<li style="display:flex;gap:8px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2C66D" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Sua ideia desenvolvida do zero</li>
+<li style="display:flex;gap:8px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2C66D" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Entrega pelo Direct e por e-mail em até 1 hora</li>
+</ul>
+</div>
+</div>
+<!-- Seu universo -->
+<div class="bp-dream">
+<div style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">
+<span style="display:inline-flex;align-items:center;gap:8px;background:#F2C66D;color:#4E0815;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:8px 16px;border-radius:999px"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>O grande diferencial da Bella</span>
+<h3 class="serif" style="margin:0;font-size:clamp(30px,4.2vw,52px);line-height:1.08;color:#FBF4E8">Você não escolhe um modelo.<br><em style="color:#F2C66D">Você cria o seu universo.</em></h3>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#F3DCE0;max-width:660px">Nossos temas são só inspiração. Qualquer cena, época, lugar ou fantasia que você imaginar, a nossa equipe desenvolve do zero, com o seu rosto. Pode ser em uma foto ou nas 5.</p>
+</div>
+<div class="bp-tick" aria-hidden="true"><div class="bp-tick-in"><sc-for list="{{ dreamTicker }}" as="di" hint-placeholder-count="10"><span>{{ di.label }}</span><i>✦</i></sc-for></div></div>
+<div class="bp-ig2">
+<span class="bp-ig2-ring"><img src="b6f8deb4c765c7a0efa7be3222fc9fe4.jpg" alt=""></span>
+<span class="bp-ig2-handle serif">@bellaphoto.oficial</span>
+<p class="bp-ig2-txt">Conta pra gente a sua ideia no Direct. A gente desenvolve com você, do jeito que você imaginou.</p>
+<div class="bp-ig2-btns">
+<a class="bp-ig2-main" href="https://ig.me/m/bellaphoto.oficial" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.2 7.9L3 21l1.2-4.6A9 9 0 1 1 21 12z"/></svg>Contar minha ideia no Direct</a>
+<a class="bp-ig2-sec" href="https://www.instagram.com/bellaphoto.oficial/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"/></svg>Ver o Instagram</a>
+</div>
+<div class="bp-socials">
+<span class="bp-socials-t">Acompanhe a Bella em todas as redes</span>
+<div class="bp-socials-row">
+<a href="https://www.instagram.com/bellaphoto.oficial/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"/></svg><span><b>Instagram</b>@bellaphoto.oficial</span></a>
+<a href="https://www.tiktok.com/@bella.photoo" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg><span><b>TikTok</b>@bella.photoo</span></a>
+<a href="https://www.facebook.com/share/19iuAX71bF/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg><span><b>Facebook</b>Bella Photos</span></a>
+</div>
+</div>
+</div>
+</div>
+<!-- Monte seu ensaio -->
+<div class="bp-builder">
+<div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<p style="margin:0;font-size:15px;line-height:1.55;color:#5C3A41">Ou use nossos temas de inspiração: toque num tema para preencher a próxima foto, e toque numa foto para trocar. Pode misturar com a sua ideia.</p>
+<sc-for list="{{ shoots }}" as="s" hint-placeholder-count="1">
+<div role="group" aria-label="{{ s.aria }}" class="card" style="padding:16px;display:flex;flex-direction:column;gap:14px;border:{{ s.border }};background:{{ s.bg }}">
+<div style="display:flex;align-items:center;gap:8px">
+<button type="button" onClick="{{ s.activate }}" aria-label="{{ s.activateAria }}" style="flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;font-family:inherit;text-align:left;cursor:pointer;color:#4E0815">
+<span class="serif" style="font-size:20px;font-weight:700;font-style:italic;white-space:nowrap">{{ s.label }}</span>
+<span aria-hidden="true" style="flex:1;max-width:120px;height:6px;border-radius:999px;background:#EAD9BF;overflow:hidden"><span style="display:block;height:100%;width:{{ s.pct }};background:{{ s.barColor }}"></span></span>
+<span style="font-size:14px;font-weight:700;color:{{ s.progColor }};white-space:nowrap">{{ s.progress }}</span>
+</button>
+<sc-if value="{{ s.canRemove }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ s.remove }}" aria-label="{{ s.removeAria }}" style="min-height:44px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#7A1023;font-family:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer">Remover este ensaio</button>
+</sc-if>
+</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
+<sc-for list="{{ s.slots }}" as="sl" hint-placeholder-count="5">
+<button type="button" class="bp-slot" onClick="{{ sl.tap }}" aria-label="{{ sl.aria }}" aria-current="{{ sl.current }}" style="position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:12px;border:{{ sl.border }};background:{{ sl.bg }};padding:0;margin:0;overflow:hidden;cursor:pointer;font-family:inherit;box-sizing:border-box">
+<sc-if value="{{ sl.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ sl.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block"></sc-if>
+<sc-if value="{{ sl.isCustom }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="#7A1023" aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></sc-if>
+<sc-if value="{{ sl.isEmpty }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" class="serif" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;font-style:italic;color:{{ sl.numColor }}">{{ sl.num }}</span></sc-if>
+<sc-if value="{{ sl.showX }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:999px;background:rgba(42,18,24,0.75);color:#FFFFFF;font-size:14px;line-height:20px;text-align:center">×</span></sc-if>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ s.showPalette }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:14px;font-weight:700;color:#4E0815">{{ s.prompt }}</span>
+<div class="bp-tabs" role="group" aria-label="Coleção de temas">
+<sc-for list="{{ pcols }}" as="pc" hint-placeholder-count="5"><button type="button" aria-pressed="{{ pc.pressed }}" onClick="{{ pc.go }}" style="flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #7A1023;background:{{ pc.bg }};color:{{ pc.fg }};font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">{{ pc.name }}</button></sc-for>
+</div>
+<div class="bp-chips">
+<sc-for list="{{ s.chips }}" as="c" hint-placeholder-count="9">
+<button type="button" class="bp-chip" onClick="{{ c.pick }}" aria-label="{{ c.aria }}" style="display:flex;flex-direction:column;gap:6px;padding:5px 5px 8px;border:1px solid #EAD9BF;box-shadow:{{ c.ring }};border-radius:14px;background:#FFFFFF;cursor:pointer;font-family:inherit;color:#2A1218;font-size:12.5px;font-weight:700;line-height:1.25;text-align:center;min-width:0;box-sizing:border-box">
+<span style="position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:{{ c.bg }}">
+<sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ c.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block"></sc-if>
+<sc-if value="{{ c.noImg }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="#7A1023" aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></sc-if>
+<sc-if value="{{ c.hasCount }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:4px;right:4px;background:#7A1023;color:#FBF4E8;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px">{{ c.count }}</span></sc-if>
+</span>
+<span>{{ c.title }}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ s.showFillRest }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ s.fillRest }}" style="align-self:flex-start;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #7A1023;background:#FFFFFF;color:#7A1023;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">{{ s.fillRestLabel }}</button>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ s.showDone }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:14px;line-height:1.45;color:#5C3A41">
+<span><strong style="color:#7A1023">Ensaio completo!</strong> Toque numa foto para trocar.</span>
+<sc-if value="{{ s.hasNext }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ s.goNext }}" style="min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#7A1023;color:#FBF4E8;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">{{ s.nextLabel }} →</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<button type="button" ref="{{ addRef }}" onClick="{{ addShoot }}" style="min-height:56px;padding:10px 20px;border-radius:20px;border:2px dashed #B8862F;background:transparent;color:#7A1023;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px">+ Adicionar outro ensaio <span style="font-size:14px;font-weight:500;color:#8A6320">+5 fotos</span></button>
+<sc-if value="{{ hasCustom }}" hint-placeholder-val="{{ false }}">
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px;background:#F6DDE2;border-color:#F0C4CE">
+<span style="font-size:15px;font-weight:700;color:#4E0815">Fotos com a sua ideia</span>
+<span style="font-size:14px;line-height:1.5;color:#5C3A41">Você conta os detalhes no Direct, junto com o pedido, e a gente desenvolve com você.</span>
+</div>
+</sc-if>
+</div>
+<aside class="bp-sum" aria-label="Resumo do pedido">
+<div class="bp-sum-top" aria-live="polite" aria-atomic="true">
+<span class="bp-sum-kick">Resumo do pedido</span>
+<strong class="serif bp-sum-title">{{ totalLabel }}</strong>
+<span class="bp-sum-count">{{ sumCount }}</span>
+<span class="bp-sum-short">{{ sumShort }}</span>
+<span class="bp-sum-bar" aria-hidden="true"><span style="width:{{ sumPct }}"></span></span>
+</div>
+<a href="{{ waHref }}" onClick="{{ sendOrder }}" target="_blank" rel="noopener" class="bp-sum-cta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.2 7.9L3 21l1.2-4.6A9 9 0 1 1 21 12z"/></svg><span class="bp-sum-cta-l">Receber orçamento no Direct</span><span class="bp-sum-cta-s" aria-hidden="true">Receber orçamento</span><span class="sr-only"> (abre o Direct do Instagram)</span></a>
+<div class="bp-sum-notes">
+<span>✦ Sem compromisso: você só paga depois de confirmar tudo.</span>
+<sc-if value="{{ hasPending }}" hint-placeholder-val="{{ true }}"><span>✦ {{ pendingNote }}</span></sc-if>
+<span>✦ Bônus Black Friday em pedidos até domingo, 29/11.</span>
+</div>
+</aside>
+</div>
+<p aria-live="polite" style="margin:0;font-size:13px;color:#5C3A41;min-height:18px">{{ msg }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div class="card" style="flex:1 1 340px;padding:26px 28px;display:flex;gap:18px;align-items:flex-start">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B8862F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+<div style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:18px;color:#4E0815">Pronto em até 1 hora</strong><span style="font-size:15px;line-height:1.55;color:#5C3A41">Você manda a selfie e, em até 1 hora, as fotos chegam no seu Direct e no e-mail. Cada uma passa pela revisão da nossa equipe antes de chegar até você.</span></div>
+</div>
+<div class="card" style="flex:1 1 340px;padding:26px 28px;display:flex;gap:18px;align-items:flex-start">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B8862F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg>
+<div style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:18px;color:#4E0815">Bônus de Black Friday, só até domingo, 29/11</strong><span style="font-size:15px;line-height:1.55;color:#5C3A41">Feche seu ensaio até domingo, 29/11, e ganhe de presente uma foto de perfil otimizada pro Instagram + versões das suas fotos em formato stories. Vale para cada ensaio do pedido. Depois de domingo, o bônus sai do ar.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- presente -->
+<section class="wrap" style="padding-top:88px;padding-bottom:88px">
+<div style="background:#7A1023;border-radius:28px;padding:clamp(28px,6vw,48px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;box-sizing:border-box">
+<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:12px;color:#FBF4E8">
+<span style="color:#F2C66D;font-weight:700;letter-spacing:0.12em;font-size:13px;text-transform:uppercase">Vale-ensaio</span>
+<h2 class="serif" style="margin:0;font-size:clamp(28px,3.4vw,42px);line-height:1.15">Dê de presente um ensaio <em style="color:#F2C66D">digno de capa</em></h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#F3DCE0">Enviamos um cartão-presente lindo, com a sua mensagem. O vale-ensaio dá direito a um ensaio de 5 fotos: quem recebe escolhe os temas e manda a selfie quando quiser. Imagine o rosto dela abrindo esse presente no Natal.</p>
+</div>
+<a href="{{ giftHref }}" onClick="{{ sendGift }}" target="_blank" rel="noopener" class="btn" style="background:#F2C66D;color:#4E0815">Quero dar um vale-ensaio</a>
+</div>
+</section>
+
+<!-- faq -->
+<section id="faq" class="wrap" style="padding-bottom:96px;display:flex;flex-direction:column;gap:32px;max-width:860px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+<span style="color:#8A6320;font-weight:700;letter-spacing:0.12em;font-size:13px;text-transform:uppercase">Dúvidas</span>
+<h2 class="serif" style="margin:0;font-size:clamp(32px,4vw,46px);color:#4E0815">Perguntas frequentes</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+<div class="card" style="overflow:hidden">
+<button type="button" onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width:100%;min-height:64px;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;cursor:pointer;font-family:inherit;font-size:17px;font-weight:700;color:#4E0815;text-align:left">{{ f.q }}<span style="font-size:24px;color:#B8862F;flex:none;line-height:1">{{ f.sign }}</span></button>
+<sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+<p id="{{ f.pid }}" style="margin:0;padding:0 24px 22px;font-size:16px;line-height:1.6;color:#5C3A41">{{ f.a }}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- cta final -->
+<section style="background:#4E0815;padding:96px 0">
+<div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;color:#FBF4E8">
+<img src="b6f8deb4c765c7a0efa7be3222fc9fe4.jpg" alt="" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #F2C66D">
+<h2 class="serif" style="margin:0;font-size:clamp(34px,4.6vw,58px);line-height:1.1;max-width:820px">Sua melhor foto ainda <em style="color:#F2C66D">não foi tirada.</em></h2>
+<p style="margin:0;font-size:18px;color:#F3DCE0;max-width:560px;line-height:1.6">Ela começa com uma selfie que já está no seu celular. Feche até domingo, 29/11, e ganhe foto de perfil + versões pra stories.</p>
+<a href="#oferta" class="btn" style="background:#F2C66D;color:#4E0815;min-height:58px;padding:0 36px;font-size:17px">Montar meu ensaio com bônus</a>
+</div>
+</section>
+
+<!-- rodapé -->
+<footer class="wrap" style="padding-top:36px;padding-bottom:36px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:14px;color:#5C3A41">
+<span class="serif" style="font-size:20px;font-style:italic;font-weight:700;color:#7A1023">Bella Photo</span>
+<span>Ensaios fotográficos a partir da sua selfie · <a href="https://www.instagram.com/bellaphoto.oficial/" target="_blank" rel="noopener" style="color:inherit">Instagram @bellaphoto.oficial</a> · <a href="https://www.tiktok.com/@bella.photoo" target="_blank" rel="noopener" style="color:inherit">TikTok @bella.photoo</a> · <a href="https://www.facebook.com/share/19iuAX71bF/" target="_blank" rel="noopener" style="color:inherit">Facebook Bella Photos</a> · Atendimento pelo Direct do Instagram</span>
+<span>Só aceitamos selfies da própria pessoa ou com autorização dela.</span>
+</footer>
+
+<!-- janela antes e depois -->
+<sc-if value="{{ showModal }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Antes e depois: {{ sel.title }}" ref="{{ dref }}" tabIndex="-1" onKeyDown="{{ onKey }}" onClick="{{ onBackdrop }}" style="outline:none;position:fixed;inset:0;z-index:50;background:rgba(42,18,24,0.86);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;overflow-y:auto">
+<div style="background:#FBF4E8;border-radius:24px;padding:clamp(16px,4vw,28px);width:100%;max-width:880px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;position:relative;margin:auto">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="color:#8A6320;font-weight:700;letter-spacing:0.12em;font-size:12px;text-transform:uppercase">Antes e depois</span>
+<h3 class="serif" style="margin:0;font-size:30px;color:#4E0815;font-style:italic">{{ sel.title }}</h3>
+</div>
+<button type="button" onClick="{{ close }}" aria-label="Fechar" style="width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #EAD9BF;background:#FFFDF8;color:#7A1023;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div style="display:flex;gap:16px;align-items:center">
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px">
+<div style="position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#EAD9BF">
+<sc-if value="{{ sel.hasBefore }}" hint-placeholder-val="{{ true }}">
+<img src="{{ sel.before }}" alt="Selfie simples tirada com o celular, antes do ensaio" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+</sc-if>
+<sc-if value="{{ sel.noBefore }}" hint-placeholder-val="{{ false }}">
+<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#5C3A41">Selfie de exemplo</span>
+</sc-if>
+</div>
+<span style="font-size:14px;color:#5C3A41;text-align:center"><strong style="color:#2A1218">Antes:</strong> {{ sel.beforeLabel }}</span>
+</div>
+<svg class="ba-arrow" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8862F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin:0 auto"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px">
+<div style="position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:3px solid #B8862F;box-sizing:border-box">
+<img src="{{ sel.img }}" alt="{{ sel.alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+</div>
+<span style="font-size:14px;color:#5C3A41;text-align:center"><strong style="color:#7A1023">Depois:</strong> o ensaio Bella Photo</span>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+<div style="display:flex;gap:10px">
+<button type="button" onClick="{{ prev }}" aria-label="Tema anterior" style="min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #EAD9BF;background:#FFFDF8;color:#7A1023;font-family:inherit;font-weight:700;cursor:pointer">← Anterior</button>
+<button type="button" onClick="{{ next }}" aria-label="Próximo tema" style="min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #EAD9BF;background:#FFFDF8;color:#7A1023;font-family:inherit;font-weight:700;cursor:pointer">Próximo →</button>
+</div>
+<a href="#oferta" onClick="{{ goOffer }}" class="btn" style="background:#7A1023;color:#FBF4E8">Quero esse tema no meu ensaio</a>
+</div>
+<span style="font-size:12px;color:#6B4A50;text-align:center">Simulação ilustrativa do processo.</span>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc></template>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+/* Mini runtime: renders the Design Component template (<x-dc>) with React. */
+(function () {
+  const h = React.createElement;
+  const EVT = {}; ['Click','Input','Change','Scroll','PointerEnter','PointerLeave','PointerDown','TouchStart','TouchEnd','TouchCancel','Ended','KeyDown','KeyUp','Focus','Blur','Submit','MouseEnter','MouseLeave','Play','Pause','LoadedData'].forEach((e) => { EVT[('on' + e).toLowerCase()] = 'on' + e; });
+  const ATTR = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', autoplay: 'autoPlay', playsinline: 'playsInline', defaultvalue: 'defaultValue', maxlength: 'maxLength', autocomplete: 'autoComplete', readonly: 'readOnly', srcset: 'srcSet', crossorigin: 'crossOrigin', colspan: 'colSpan', rowspan: 'rowSpan', 'xlink:href': 'xlinkHref', referrerpolicy: 'referrerPolicy', enterkeyhint: 'enterKeyHint', inputmode: 'inputMode', spellcheck: 'spellCheck', contenteditable: 'contentEditable' };
+  const MUTE = (node) => { if (node) { node.muted = true; node.defaultMuted = true; } };
+  const camel = (n) => n.replace(/-([a-z])/g, (m, c) => c.toUpperCase());
+  const VOID = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, source: 1, track: 1, wbr: 1 };
+  const ONE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/, ANY = /\{\{\s*([^}]+?)\s*\}\}/g;
+  function look(path, sc) {
+    if (path === 'true') return true; if (path === 'false') return false;
+    const parts = path.split('.');
+    let v; let found = false;
+    for (let i = sc.length - 1; i >= 0; i--) { if (sc[i] && Object.prototype.hasOwnProperty.call(sc[i], parts[0])) { v = sc[i][parts[0]]; found = true; break; } }
+    if (!found) return undefined;
+    for (let i = 1; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  const val = (str, sc) => { const m = str.match(ONE); if (m) return look(m[1], sc); return str.replace(ANY, (x, p) => { const r = look(p, sc); return r == null ? '' : String(r); }); };
+  function styleObj(s) {
+    const o = {}; s.split(';').forEach((d) => { const i = d.indexOf(':'); if (i < 0) return; const k = d.slice(0, i).trim(); const v = d.slice(i + 1).trim(); if (!k) return; o[k.startsWith('--') ? k : camel(k)] = v; }); return o;
+  }
+  function props(el, sc, key) {
+    const p = { key };
+    for (const a of Array.from(el.attributes)) {
+      let n = a.name; if (n.startsWith('hint-')) continue;
+      const v = val(a.value, sc);
+      if (n === 'style') { p.style = styleObj(String(v)); continue; }
+      if (n === 'ref') { if (typeof v === 'function') p.ref = v; continue; }
+      if (EVT[n]) { if (typeof v === 'function') p[EVT[n]] = v; continue; }
+      if (ATTR[n]) n = ATTR[n];
+      else if (!n.startsWith('data-') && !n.startsWith('aria-') && n.indexOf('-') > 0) n = camel(n);
+      if (v === false || v == null) { if (n.startsWith('aria-')) p[n] = String(v); continue; }
+      p[n] = v;
+    }
+    if (el.tagName.toLowerCase() === 'video' && p.muted && !p.ref) p.ref = MUTE;
+    return p;
+  }
+  function kids(node, sc) { const out = []; node.childNodes.forEach((c, i) => { const r = conv(c, sc, i); if (r != null) Array.isArray(r) ? out.push(...r) : out.push(r); }); return out; }
+  function conv(n, sc, key) {
+    if (n.nodeType === 3) { const t = n.nodeValue; if (!t.includes('{{')) return t; return t.replace(ANY, (x, p) => { const r = look(p, sc); return r == null ? '' : String(r); }); }
+    if (n.nodeType !== 1) return null;
+    const tag = n.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = val(n.getAttribute('list') || '', sc) || []; const as = n.getAttribute('as') || 'item';
+      return [].concat(...list.map((it, i) => { const o = {}; o[as] = it; o[as + 'Index'] = i; return kids(n, sc.concat([o])).map((c, j) => (c && typeof c === 'object' ? React.cloneElement(c, { key: key + '.' + i + '.' + j }) : c)); }));
+    }
+    if (tag === 'sc-if') { return val(n.getAttribute('value') || '', sc) ? kids(n, sc).map((c, j) => (c && typeof c === 'object' ? React.cloneElement(c, { key: key + '.if.' + j }) : c)) : null; }
+    if (tag === 'helmet') return null;
+    const p = props(n, sc, key);
+    if (VOID[tag]) return h(tag, p);
+    if (tag === 'textarea') { return h(tag, p); }
+    return h(tag, p, ...kids(n, sc));
+  }
+  window.DCLogic = class extends React.Component {
+    render() { return h(React.Fragment, null, ...kids(window.__dcTpl, [this.renderVals()])); }
+  };
+  window.__dcMount = function (Component) {
+    const root = ReactDOM.createRoot(document.getElementById('app'));
+    root.render(h(Component, {}));
+  };
+})();
+
+</script>
+<script>
+{
+window.__dcTpl = document.getElementById('tpl').content.querySelector('x-dc');
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      open: 0, sel: -1, vi: 0, vPlaying: false,
+      shoots: [[null, null, null, null, null]],
+      act: 0, k: 0, last: null, custom: '', msg: '', col: 0, pcol: 0,
+      feat: null, ord: {}, fresh: -1, hi: 0, hprev: -1
+    };
+    this._cards = {}; this._refFns = {};
+    this._inView = false; this._hover = false; this._touching = false;
+    this._touchAt = 0; this._scrollAt = 0; this._tickN = 0; this._beats = 0; this._busy = false;
+    this._ez = { move: 'cubic-bezier(.65,0,.35,1)', in: 'cubic-bezier(.55,0,1,.45)', out: 'cubic-bezier(.16,1,.3,1)' };
+  }
+  // ===== Hero: frase rotativa =====
+  bpRotStart() {
+    const N = 12;
+    const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) { this.setState({ hi: N - 1, hprev: -1 }); return; }
+    this._rotLoops = 0; this._rotVis = true;
+    const onVis = () => { if (!document.hidden) this.bpRotNext(1200); };
+    document.addEventListener('visibilitychange', onVis);
+    this._rotOff = () => document.removeEventListener('visibilitychange', onVis);
+    this.bpRotNext(2600);
+  }
+  bpRotNext(ms) {
+    clearTimeout(this._rotT); if (this._dead) return;
+    this._rotT = setTimeout(() => {
+      if (document.hidden || this._rotHover || window.scrollY > (window.innerHeight || 800) * 0.9) { this.bpRotNext(900); return; }
+      const N = 12, cur = this.state.hi || 0, nx = (cur + 1) % N;
+      if (nx === 0) this._rotLoops = (this._rotLoops || 0) + 1;
+      this.setState({ hi: nx, hprev: cur });
+      if (nx === N - 1 && this._rotLoops >= 1) return;              // 2 voltas: para no "infinito"
+      this.bpRotNext(nx === N - 1 ? 4500 : 2400);
+    }, ms != null ? ms : 2400);
+  }
+  // ===== Live grid (Destaques): motion loop =====
+  componentDidMount() {
+    if (typeof window === 'undefined') return;
+    this.bpRotStart();
+    const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this._rm = !!(mq && mq.matches);
+    const onMq = (e) => { this._rm = !!e.matches; };
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
+    const conn = navigator.connection; this._save = !!(conn && conn.saveData);
+    this._onWinScroll = () => { this._scrollAt = Date.now(); };
+    window.addEventListener('scroll', this._onWinScroll, { passive: true });
+    this._liveOff = () => {
+      if (mq) { if (mq.removeEventListener) mq.removeEventListener('change', onMq); else if (mq.removeListener) mq.removeListener(onMq); }
+      window.removeEventListener('scroll', this._onWinScroll);
+    };
+    if (!Element.prototype.animate) return;
+    this._mobile = (window.innerWidth || 1280) < 720;
+  }
+  componentWillUnmount() {
+    clearTimeout(this._rotT); if (this._rotOff) this._rotOff();
+    this._dead = true; clearTimeout(this._liveT); clearTimeout(this._freshT);
+    if (this._liveOff) this._liveOff();
+    if (this._io) { this._io.disconnect(); this._io = null; }
+    Object.keys(this._cards).forEach((k) => { const el = this._cards[k]; if (el && el.getAnimations) el.getAnimations().forEach((a) => a.cancel()); });
+  }
+  bpRef(p, j) {
+    const key = p + ':' + j;
+    if (!this._refFns[key]) this._refFns[key] = (el) => { if (el) this._cards[key] = el; else delete this._cards[key]; };
+    return this._refFns[key];
+  }
+  bpFeat() { return this.state.feat || this._feat0 || []; }
+  bpOrd(p) {
+    const o = this.state.ord && this.state.ord[p]; if (o) return o;
+    const n = (this._lens && this._lens[p]) || 8; const a = []; for (let i = 0; i < n; i++) a.push(i); return a;
+  }
+  bpCanRun(ignoreBusy) {
+    if (this._dead || this._rm || this._save || document.hidden || !this._inView || this._hover || this._touching) return false;
+    if (!ignoreBusy && this._busy) return false;
+    const now = Date.now();
+    if (now - this._touchAt < 2500 || now - this._scrollAt < 1200) return false;
+    const s = this.state.sel; if (s !== undefined && s !== null && s >= 0) return false;
+    const ae = document.activeElement, tr = this._track;
+    if (ae && tr && tr.contains(ae)) { try { if (ae.matches(':focus-visible')) return false; } catch (e) { return false; } }
+    return true;
+  }
+  bpVisible(p, n) {
+    const vh = window.innerHeight || document.documentElement.clientHeight, vw = window.innerWidth || document.documentElement.clientWidth, out = [];
+    for (let j = 0; j < n; j++) {
+      const el = this._cards[p + ':' + j]; if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width && r.left > -10 && r.right < vw + 10 && r.top > -r.height * 0.25 && r.bottom < vh + r.height * 0.25) out.push(j);
+    }
+    return out;
+  }
+  bpSchedule(ms) {
+    clearTimeout(this._liveT); if (this._dead) return;
+    const base = this._mobile ? 6800 : 5200;
+    this._liveT = setTimeout(() => this.bpTick(), ms != null ? ms : base - 400 + Math.random() * 800);
+  }
+  // Go to page j (wraps). auto=true when the site advances by itself.
+  bpGo(j, auto) {
+    const n = (this._lens && this._lens.length) || 1; j = ((j % n) + n) % n;
+    if (!auto) this._manual = true;                                  // the visitor took over
+    this._dwell = 0; this._beatsHere = 0;
+    this.setState({ col: j });
+    const el = this._track;
+    if (el) {
+      if (auto) this._autoUntil = Date.now() + 1600;
+      el.scrollTo({ left: j * (el.clientWidth + 24), behavior: this._rm ? 'auto' : 'smooth' });
+      const tabs = el.parentElement && el.parentElement.querySelector('.bp-tabs');
+      const btn = tabs && tabs.children[j];
+      if (btn && tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: btn.offsetLeft - (tabs.clientWidth - btn.offsetWidth) / 2, behavior: 'smooth' });
+    }
+  }
+  bpAuto() { return !this._manual && (this._autoN || 0) < 12; }      // two full tours, then rest
+  bpTick() {
+    const p = this.state.col || 0;
+    if (p !== 0) {                                                   // collection page: dwell, then move on
+      if (!this.bpAuto()) { this.bpSchedule(1500); return; }
+      if (this.bpCanRun()) this._dwell = (this._dwell || 0) + 500;
+      if (this._dwell >= (this._mobile ? 6500 : 5500)) { this._autoN = (this._autoN || 0) + 1; this.bpGo(p + 1, true); this.bpSchedule(this._mobile ? 3200 : 2600); return; }
+      this.bpSchedule(500); return;
+    }
+    if (this.bpAuto() && (this._beatsHere || 0) >= (this._mobile ? 2 : 3)) {
+      if (!this.bpCanRun()) { this.bpSchedule(800); return; }
+      this._autoN = (this._autoN || 0) + 1; this.bpGo(1, true); this.bpSchedule(500); return;
+    }
+    if (this._beats >= 36) { this.bpSchedule(1500); return; }        // calm after a long visit
+    if (!this.bpCanRun()) { this.bpSchedule(800); return; }
+    const n = this._tickN++;
+    const kind = this._mobile ? ['R', 'R', 'S'][n % 3] : ['R', 'S', 'R', 'S'][n % 4];
+    const job = kind === 'S' ? this.bpSwap(0) : this.bpReplace();
+    if (job) { this._beats++; this._beatsHere = (this._beatsHere || 0) + 1; }
+    const go = () => this.bpSchedule(job ? undefined : 900);
+    Promise.resolve(job).then(go, go);
+  }
+  bpSwap(p) {
+    const ord = this.bpOrd(p), vis = this.bpVisible(p, ord.length);
+    if (vis.length < 2) return null;
+    const sa = vis[Math.floor(Math.random() * vis.length)];
+    let sb = sa; while (sb === sa) sb = vis[Math.floor(Math.random() * vis.length)];
+    const ea = this._cards[p + ':' + sa], eb = this._cards[p + ':' + sb];
+    const next = ord.slice(); next[sa] = ord[sb]; next[sb] = ord[sa];
+    this._busy = true;
+    const m = this._mobile;
+    const run = this.bpFlip([ea, eb], () => { ea.style.order = String(next[sa]); eb.style.order = String(next[sb]); },
+      { duration: m ? 640 : 720, lift: m ? 1.025 : 1.04, dip: m ? 0.985 : 0.975, arc: m ? 10 : 18, stagger: 60, easing: this._ez.move });
+    const ordAll = Object.assign({}, this.state.ord); ordAll[p] = next;
+    this.setState({ ord: ordAll });
+    const end = () => { this._busy = false; };
+    return run.then(end, end);
+  }
+  bpReplace() {
+    const all = this._all || [], feat = this.bpFeat(), vis = this.bpVisible(0, feat.length);
+    if (!vis.length) return null;
+    const used = {}; feat.forEach((i) => { used[i] = 1; });
+    const slot = vis[Math.floor(Math.random() * vis.length)];
+    const outT = all[feat[slot]];
+    const ok = (t, i) => !used[i] && t.hasImg && t.colId !== 'mem' && i !== this._lastOut;
+    let pool = []; all.forEach((t, i) => { if (ok(t, i) && outT && t.colId === outT.colId) pool.push(i); });   // same collection keeps the mix balanced
+    if (!pool.length) all.forEach((t, i) => { if (ok(t, i)) pool.push(i); });
+    if (!pool.length) return null;
+    const inc = pool[Math.floor(Math.random() * pool.length)];
+    const el = this._cards['0:' + slot];
+    if (!el) return null;
+    this._busy = true;
+    const end = () => { this._busy = false; if (el) el.style.willChange = ''; };
+    return this.bpPreload(all[inc].img).then(() => {
+      if (this._dead || !this.bpCanRun(true) || (this.state.col || 0) !== 0 || this._cards['0:' + slot] !== el) return;
+      el.style.willChange = 'transform,opacity,filter';
+      const out = el.animate([
+        { opacity: 1, transform: 'scale(1)', filter: 'blur(0px) saturate(1)' },
+        { opacity: 0, transform: 'scale(.95)', filter: 'blur(10px) saturate(1.3)' }
+      ], { duration: 520, easing: this._ez.in, fill: 'forwards' });
+      return this.bpDone(out).then(() => new Promise((res) => {
+        const next = feat.slice(); this._lastOut = next[slot]; next[slot] = inc;
+        clearTimeout(this._freshT);
+        this.setState({ feat: next, fresh: slot }, () => {
+          const a = el.animate([
+            { opacity: 0, transform: 'scale(1.08)', filter: 'blur(12px) saturate(1.3)' },
+            { opacity: 1, transform: 'scale(1)', filter: 'blur(0px) saturate(1)' }
+          ], { duration: this._mobile ? 900 : 1100, easing: this._ez.out });
+          out.cancel();
+          this._freshT = setTimeout(() => { if (!this._dead) this.setState({ fresh: -1 }); }, 1500);
+          this.bpDone(a).then(res);
+        });
+      }));
+    }).then(end, end);
+  }
+  bpPreload(src) {
+    return new Promise((res) => {
+      if (!src) { res(); return; }
+      let ok = false; const fin = () => { if (!ok) { ok = true; res(); } };
+      const im = new Image();
+      im.onload = () => { if (im.decode) im.decode().then(fin, fin); else fin(); };
+      im.onerror = fin; im.src = src; setTimeout(fin, 2500);
+    });
+  }
+  bpFlip(els, mutate, o) {
+    els.forEach((el) => { if (el.getAnimations) el.getAnimations().forEach((a) => a.cancel()); });
+    const first = els.map((el) => el.getBoundingClientRect());
+    mutate();
+    return Promise.all(els.map((el, i) => {
+      const last = el.getBoundingClientRect();
+      const dx = first[i].left - last.left, dy = first[i].top - last.top;
+      if (!dx && !dy) return null;
+      const lead = i === 0, sc = lead ? (o.lift || 1) : (o.dip || 1), arc = (o.arc || 0) * (lead ? -1 : 1);
+      el.style.zIndex = lead ? '3' : '2';
+      el.style.willChange = 'transform';
+      const a = el.animate([
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1)', boxShadow: '0 0 0 rgba(42,18,24,0)' },
+        { transform: 'translate(' + dx / 2 + 'px,' + (dy / 2 + arc) + 'px) scale(' + sc + ')', boxShadow: lead ? '0 24px 48px rgba(42,18,24,.28)' : '0 0 0 rgba(42,18,24,0)', offset: 0.5 },
+        { transform: 'translate(0px,0px) scale(1)', boxShadow: '0 0 0 rgba(42,18,24,0)' }
+      ], { duration: o.duration || 720, easing: o.easing || 'ease', delay: (o.stagger || 0) * i, fill: 'backwards' });
+      return this.bpDone(a).then(() => { el.style.zIndex = ''; el.style.willChange = ''; });
+    }));
+  }
+  bpDone(a) { return new Promise((r) => { if (!a) { r(); return; } if (a.finished) a.finished.then(r, r); else { a.onfinish = r; a.oncancel = r; } }); }
+  bpBrl(v) { return 'R$ ' + v.toLocaleString('pt-BR'); }
+  bpFirstEmpty(row, from) {
+    for (let i = 0; i < 5; i++) { const k = (from + i) % 5; if (row[k] === null) return k; }
+    return -1;
+  }
+  bpPick(id, title, auto) {
+    const st = this.state, shoots = st.shoots.map((r) => r.slice());
+    let s = Math.min(st.act, shoots.length - 1);
+    let k = st.k >= 0 && shoots[s][st.k] === null ? st.k : this.bpFirstEmpty(shoots[s], 0);
+    if (k < 0 && auto) { const j = shoots.findIndex((r) => r.indexOf(null) >= 0); if (j >= 0) { s = j; k = this.bpFirstEmpty(shoots[s], 0); } }
+    if (k < 0) { const t = 'O ensaio ' + (s + 1) + ' já está completo. Toque numa foto para trocar ou adicione outro ensaio.'; this.setState({ msg: t + (st.msg === t ? '\u200b' : '') }); return; }
+    shoots[s][k] = id;
+    this.setState({ shoots, act: s, k: this.bpFirstEmpty(shoots[s], k + 1), last: id, msg: title + ' na foto ' + (k + 1) + ' do ensaio ' + (s + 1) + '.' });
+  }
+  bpSlot(s, k) {
+    const shoots = this.state.shoots.map((r) => r.slice()), row = shoots[s];
+    if (s !== this.state.act) { this.setState({ act: s, k: row[k] === null ? k : this.bpFirstEmpty(row, 0), msg: 'Editando o ensaio ' + (s + 1) + '.' }); return; }
+    if (row[k] !== null) { row[k] = null; this.setState({ shoots, k, msg: 'Foto ' + (k + 1) + ' liberada. Escolha um novo tema.' }); }
+    else this.setState({ k, msg: 'Foto ' + (k + 1) + ' selecionada.' });
+  }
+  bpFillRest(s, title) {
+    const id = this.state.last; if (!id) return;
+    const shoots = this.state.shoots.map((r) => r.slice());
+    shoots[s] = shoots[s].map((x) => (x === null ? id : x));
+    this.setState({ shoots, k: -1, msg: 'Ensaio ' + (s + 1) + ' completo com ' + title + '.' });
+  }
+  bpActivate(s) { this.setState({ act: s, k: this.bpFirstEmpty(this.state.shoots[s], 0), msg: 'Editando o ensaio ' + (s + 1) + '.' }); }
+  bpAdd() {
+    const shoots = this.state.shoots.concat([[null, null, null, null, null]]), s = shoots.length - 1;
+    this.setState({ shoots, act: s, k: 0, msg: 'Ensaio ' + (s + 1) + ' adicionado.' });
+  }
+  bpRemove(s) {
+    const st = this.state; if (st.shoots.length <= 1) return;
+    const shoots = st.shoots.filter((_, j) => j !== s);
+    const act = st.act > s ? st.act - 1 : Math.min(st.act, shoots.length - 1);
+    this.setState({ shoots, act, k: this.bpFirstEmpty(shoots[act], 0), msg: 'Ensaio ' + (s + 1) + ' removido.' }, () => { if (this._addEl) this._addEl.focus(); });
+  }
+  renderVals() {
+    const themes = [
+      { n: '01', title: 'Capa de revista', desc: 'Produção de editorial de moda, com luz de estúdio e pose de diva.', bg: '#7A1023', fg: '#FBF4E8' },
+      { n: '02', title: 'Executiva de sucesso', desc: 'A foto de LinkedIn que faz recrutador parar de rolar a tela.', bg: '#2A1218', fg: '#F2C66D' },
+      { n: '03', title: 'Viagem pelo mundo', desc: 'Paris, Santorini, Nova York, Maldivas. Sem passaporte.', bg: '#3E8E9A', fg: '#FFFFFF' },
+      { n: '04', title: 'Realeza', desc: 'Vestido de gala, coroa e castelo. Porque você é a rainha.', bg: '#B8862F', fg: '#2A1218' },
+      { n: '05', title: 'Natal mágico', desc: 'Lareira, luzinhas e aquele clima de cartão de Natal.', bg: '#D3213C', fg: '#FFFFFF' },
+      { n: '06', title: 'Gestante & maternidade', desc: 'A doçura dessa fase, num ensaio delicado e emocionante.', bg: '#F6DDE2', fg: '#7A1023' },
+      { n: '07', title: 'Anos dourados', desc: 'Vintage anos 50, 70 ou 80, com figurino e cor de época.', bg: '#EAD9BF', fg: '#4E0815' },
+      { n: '08', title: 'Fantasia & cinema', desc: 'Sereia, astronauta, fada, heroína. Você no papel principal.', bg: '#4E0815', fg: '#F6DDE2' }
+    ];
+    const imgs = {
+      '01': ['6ca795d7897376b443a8e0a5e82c6ec6.jpg', 'Ensaio capa de revista: mulher de vestido de cetim vinho e brincos dourados'],
+      '02': ['822e10e52a5590665a05311df563c708.jpg', 'Ensaio executiva: mulher sorridente de blazer creme em escritório com vista para a cidade'],
+      '03': ['35ee73214e265a705aa91c427c999ee3.jpg', 'Ensaio viagem: mulher de vestido florido sorrindo em Santorini ao pôr do sol'],
+      '04': ['3dfb295bf136293dd2255907e0007e52.jpg', 'Ensaio realeza: mulher de tiara e vestido de veludo bordado em um palácio'],
+      '05': ['5c8314137c335a629a66b311cb25fddc.jpg', 'Ensaio de Natal: mulher sorrindo com presente ao lado da árvore e da lareira'],
+      '06': ['1e075d6d0d62004f1066f3032db71938.jpg', 'Ensaio gestante: mulher de vestido rosa esvoaçante num campo florido ao pôr do sol'],
+      '07': ['dc8a883d31da5a73a84f76ea9853f24d.jpg', 'Ensaio anos dourados: mulher de vestido de bolinhas encostada num carro conversível dos anos 50'],
+      '08': ['2be28cd51f80c8ef62f724743672053e.jpg', 'Ensaio fantasia: mulher como sereia no fundo do mar com raios de sol']
+    };
+    const befores = {
+      '01': '7e03729cf02b6f7987fc443ac95a17e4.jpg',
+      '02': 'b63efe58f6c3fcb6bf0688e0097a8d82.jpg',
+      '03': '98a220e1d42fdb6682a2256733e1145c.jpg',
+      '04': '1c68e5863503546cc60b37e73c91886c.jpg',
+      '05': '064a2ecd9a9b29bfa14e03780c7a0274.jpg',
+      '06': '3472b8af432a2eb6ea5816c26954c624.jpg',
+      '07': '828a094a5f2d7c518a70c2ca8eb5c5a1.jpg',
+      '08': 'c7c10798f2796ed05d06042a54358e26.jpg'
+    };
+    const ICONS = {"gift": "M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z", "heart": "M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z", "cake": "M4 21h16v-8H4zM4 16c2 1 4 1 5.3 0s3.4-1 5.3 0 3.4 1 5.4 0M12 13V9M12 6a1.5 1.5 0 0 1 0-3", "star": "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z", "sparkles": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z", "phone": "M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2", "plane": "M2 16l20-8-6 13-3-6-6-3zM13 15l9-7", "briefcase": "M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18", "megaphone": "M3 11v2a1 1 0 0 0 1 1h3l6 5V5L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8", "mic": "M9 3h6v10a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8", "users": "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6", "baby": "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM9 12h.01M15 12h.01M10 15.5a3 3 0 0 0 4 0M12 4c-1 1.5-.5 3 1 3", "grad": "M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6", "ring": "M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM9 3h6l-3 6z", "camera": "M3 7h4l2-3h6l2 3h4v13H3zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z", "candle": "M9 10h6v11H9zM12 10V7M12 7c-1.5-1.5-1-3 0-4 1 1 1.5 2.5 0 4z", "home": "M3 11l9-7 9 7M5 9.5V21h14V9.5M10 21v-6h4v6", "dog": "M10 5L5 3 4 9c0 3 2 4 2 4M14 5l5-2 1 6c0 3-2 4-2 4M6 13c0 4 2.5 7 6 7s6-3 6-7c0-4-2.7-8-6-8s-6 4-6 8zM10 12h.01M14 12h.01M11 16h2"};
+    const ideaGroups = [{"title": "Pra presentear", "items": [{"title": "Dia das Mães", "desc": "Um ensaio de capa de revista pra ela, feito a partir de uma foto que já está no seu celular.", "ic": "gift"}, {"title": "Dia dos Namorados", "desc": "Vocês dois num cenário de filme no 12/06, sem marcar estúdio nem sair de casa.", "ic": "heart"}, {"title": "Aniversário", "desc": "Em vez de presente de última hora, um ensaio no tema favorito de quem faz aniversário. Uma lembrança pra vida toda.", "ic": "cake"}, {"title": "Natal e amigo secreto", "desc": "Um presente pessoal que chega pelo celular, mesmo pra quem mora longe.", "ic": "star"}]}, {"title": "Pra você", "items": [{"title": "Autoestima lá em cima", "desc": "Se olhar e pensar “sou eu, e estou linda”, sem enfrentar câmera, estúdio ou vergonha.", "ic": "sparkles"}, {"title": "Nova fase da vida", "desc": "Cabelo novo, 50 ou 60 anos, recomeço: celebre quem você é agora.", "ic": "star"}, {"title": "Foto de perfil nova", "desc": "Troque a foto do WhatsApp e do Instagram por uma que mostra você no seu melhor.", "ic": "phone"}, {"title": "Ensaio dos sonhos", "desc": "Paris, anos 60, princesa, praia: viva aquele ensaio temático que você sempre quis fazer.", "ic": "plane"}]}, {"title": "Pra trabalhar", "items": [{"title": "LinkedIn e currículo", "desc": "Foto profissional com fundo neutro e roupa social, pronta pro perfil e pro currículo.", "ic": "briefcase"}, {"title": "Instagram do negócio", "desc": "Fotos pra bio e posts de quem vende serviço: cabeleireira, corretor, nutricionista, advogada.", "ic": "megaphone"}, {"title": "Palestrante e autor", "desc": "Foto pra cartaz de evento, orelha de livro, site ou material de imprensa.", "ic": "mic"}, {"title": "Time da empresa", "desc": "O mesmo padrão visual pra toda a equipe no site, sem juntar todo mundo num dia.", "ic": "users"}]}, {"title": "Pra família e grandes momentos", "items": [{"title": "Dia dos Avós (26/07)", "desc": "A vó e o vô como protagonistas, pra variar. Eles quase nunca são o centro da foto.", "ic": "heart"}, {"title": "Gestante e chá revelação", "desc": "Ensaio de barriga ou fotos temáticas pro convite e o painel do chá revelação.", "ic": "baby"}, {"title": "15 anos e formatura", "desc": "Fotos pro convite, o telão ou o álbum, prontas antes mesmo da festa.", "ic": "grad"}, {"title": "Casamento e bodas", "desc": "Fotos pro save the date, o convite das bodas ou de presente pros pais no aniversário de casamento.", "ic": "ring"}]}, {"title": "Pra guardar memória", "items": [{"title": "Foto antiga renovada", "desc": "Aquela foto antiga e gasta da família ganha cor e nitidez pra um porta-retrato novo.", "ic": "camera"}, {"title": "Homenagem com carinho", "desc": "Ver de novo quem já partiu, num retrato digno feito com respeito a partir de uma foto que você guarda.", "ic": "candle"}, {"title": "Família longe", "desc": "Um presente que atravessa a distância e chega na hora pra quem mora em outra cidade ou país.", "ic": "home"}, {"title": "Seu pet estrela", "desc": "Seu cachorro ou gato, ou você com ele, num ensaio temático divertido.", "ic": "dog"}]}];
+    ideaGroups.forEach((g) => g.items.forEach((it) => { it.icon = ICONS[it.ic]; }));
+    // ===== Coleções de temas (arrastar pro lado) =====
+    const EXTRA = [
+      {"id": "s60", "name": "60+", "tagline": "Elegância não tem idade.", "themes": [{"n": "S1", "title": "Diva de Hollywood", "desc": "Glamour dos anos 50 com o brilho de uma estrela de cinema.", "bg": "#7A1023", "fg": "#FBF4E8"}, {"n": "S2", "title": "Estrela da Capa", "desc": "Sua beleza madura estampada como capa de revista de luxo.", "bg": "#7A1023", "fg": "#FBF4E8"}, {"n": "S3", "title": "Paris dos Sonhos", "desc": "A viagem dos sonhos às margens do Sena, sem sair de casa.", "bg": "#7A1023", "fg": "#FBF4E8"}, {"n": "S4", "title": "Bodas de Ouro", "desc": "50 anos de amor eternizados num retrato digno de cinema.", "bg": "#7A1023", "fg": "#FBF4E8"}, {"n": "S5", "title": "Jardim de Orquídeas", "desc": "Delicadeza e serenidade num jardim de orquídeas encantado.", "bg": "#7A1023", "fg": "#FBF4E8"}, {"n": "S6", "title": "Noite de Baile", "desc": "Brilhe na pista: um baile de gala com alegria de menina.", "bg": "#7A1023", "fg": "#FBF4E8"}, {"n": "S7", "title": "Empreendedora de Sucesso", "desc": "Retrato executivo poderoso pra quem segue construindo.", "bg": "#7A1023", "fg": "#FBF4E8"}, {"n": "S8", "title": "Avó Rainha", "desc": "Pra rainha da família: trono, coroa e muito amor.", "bg": "#7A1023", "fg": "#FBF4E8"}]},
+      {"id": "kids", "name": "Bebês e crianças", "tagline": "Pequenos sonhos, grandes memórias.", "themes": [{"n": "K1", "title": "Sonho de Recém-Nascido", "desc": "Os primeiros dias do seu bebê num ensaio de nuvens e estrelas.", "bg": "#3E8E9A", "fg": "#FBF4E8"}, {"n": "K2", "title": "Astronauta Mirim", "desc": "Seu pequeno explorador pisando na Lua pela primeira vez.", "bg": "#3E8E9A", "fg": "#FBF4E8"}, {"n": "K3", "title": "Fada da Floresta", "desc": "Uma floresta encantada feita sob medida pra sua pequena.", "bg": "#3E8E9A", "fg": "#FBF4E8"}, {"n": "K4", "title": "Super-Herói Mirim", "desc": "Capa, máscara e coragem: o herói da casa em ação.", "bg": "#3E8E9A", "fg": "#FBF4E8"}, {"n": "K5", "title": "Safári Aventura", "desc": "Uma aventura na savana com um amigo elefante.", "bg": "#3E8E9A", "fg": "#FBF4E8"}, {"n": "K6", "title": "Smash the Cake", "desc": "O primeiro aniversário com bolo, balões e muita bagunça.", "bg": "#3E8E9A", "fg": "#FBF4E8"}, {"n": "K7", "title": "Natal Mágico", "desc": "A magia do Natal nos olhos de quem você mais ama.", "bg": "#3E8E9A", "fg": "#FBF4E8"}, {"n": "K8", "title": "Fundo do Mar", "desc": "Mergulho entre corais, tartarugas e peixes coloridos.", "bg": "#3E8E9A", "fg": "#FBF4E8"}]},
+      {"id": "fam", "name": "Família", "tagline": "Sua família como nunca se viu.", "themes": [{"n": "F1", "title": "Família Astronauta", "desc": "Sua família numa missão espacial com a Terra de fundo.", "bg": "#B8862F", "fg": "#FBF4E8"}, {"n": "F2", "title": "Família de Capa", "desc": "Vocês na capa da revista mais elegante do ano.", "bg": "#B8862F", "fg": "#FBF4E8"}, {"n": "F3", "title": "Natal na Serra", "desc": "Lareira, suéteres e neve: o Natal de filme em família.", "bg": "#B8862F", "fg": "#FBF4E8"}, {"n": "F4", "title": "Família de Heróis", "desc": "Um time de super-heróis original: a sua família.", "bg": "#B8862F", "fg": "#FBF4E8"}, {"n": "F5", "title": "Piquenique Encantado", "desc": "Um piquenique de conto de fadas sob a árvore florida.", "bg": "#B8862F", "fg": "#FBF4E8"}, {"n": "F6", "title": "Família e Pet", "desc": "Ninguém fica de fora: o melhor amigo também posa.", "bg": "#B8862F", "fg": "#FBF4E8"}, {"n": "F7", "title": "Família Real", "desc": "Retrato de realeza com trono, coroas e palácio.", "bg": "#B8862F", "fg": "#FBF4E8"}, {"n": "F8", "title": "Viagem em Família", "desc": "Férias dos sonhos em praia paradisíaca, todos juntos.", "bg": "#B8862F", "fg": "#FBF4E8"}]},
+      {"id": "mem", "name": "Memória", "tagline": "Pra quem vive no coração.", "themes": [{"n": "M1", "title": "Restauração em Cores", "desc": "A foto antiga renasce em cores, nítida e sem danos.", "bg": "#4E0815", "fg": "#FBF4E8"}, {"n": "M2", "title": "Retrato a Óleo", "desc": "Um quadro a óleo de museu pra guardar quem partiu.", "bg": "#4E0815", "fg": "#FBF4E8"}, {"n": "M3", "title": "Reencontro", "desc": "Avó e neta juntas de novo, num retrato de carinho.", "bg": "#4E0815", "fg": "#FBF4E8"}, {"n": "M4", "title": "Luz Eterna", "desc": "Uma homenagem serena, banhada em luz dourada.", "bg": "#4E0815", "fg": "#FBF4E8"}, {"n": "M5", "title": "Estúdio Clássico", "desc": "Da foto 3x4 a um retrato de estúdio digno de moldura.", "bg": "#4E0815", "fg": "#FBF4E8"}, {"n": "M6", "title": "Amor Eterno", "desc": "O casal dos anos 60 revivido em cores e emoção.", "bg": "#4E0815", "fg": "#FBF4E8"}, {"n": "M7", "title": "Homenagem em Flores", "desc": "Um retrato emoldurado por flores e luz de vela.", "bg": "#4E0815", "fg": "#FBF4E8"}, {"n": "M8", "title": "Sépia Nobre", "desc": "Elegância atemporal em sépia pra uma memória nobre.", "bg": "#4E0815", "fg": "#FBF4E8"}]},
+      // COLLECTIONS_EXTRA
+    ];
+    const IMGX = {
+      'S1': ['3f9028053f394292f51359c7287a3b86.jpg', 'Exemplo do tema Diva de Hollywood'],
+      'S2': ['f44ad29dc5e18e5890d49980118c0e52.jpg', 'Exemplo do tema Estrela da Capa'],
+      'S3': ['66548d021e2778114d6be95d5711e09a.jpg', 'Exemplo do tema Paris dos Sonhos'],
+      'S4': ['6acefdaaaabe6ed2db1e3db0cb96bf7b.jpg', 'Exemplo do tema Bodas de Ouro'],
+      'S5': ['19200a4ae3ffa5e0f1c3490216e7503d.jpg', 'Exemplo do tema Jardim de Orquídeas'],
+      'S6': ['78aa485542d71e98a74b2b0864a91526.jpg', 'Exemplo do tema Noite de Baile'],
+      'S7': ['52c80fe5c25764cec94559ea92a7bbbc.jpg', 'Exemplo do tema Empreendedora de Sucesso'],
+      'S8': ['f513c2e2c62848d91453b45845cf6b2b.jpg', 'Exemplo do tema Avó Rainha'],
+      'K1': ['6b5112271e3a20a121e59fccd342396b.jpg', 'Exemplo do tema Sonho de Recém-Nascido'],
+      'K2': ['7476c7161c164bdf380d322d554bcad3.jpg', 'Exemplo do tema Astronauta Mirim'],
+      'K3': ['998fe554089f8c6875fa8d8996002e16.jpg', 'Exemplo do tema Fada da Floresta'],
+      'K4': ['c85a8d6c6facf4b5b313c5dca1c56459.jpg', 'Exemplo do tema Super-Herói Mirim'],
+      'K5': ['0b1bcfd448e49df038875dd164eadd47.jpg', 'Exemplo do tema Safári Aventura'],
+      'K6': ['40a3c80ce3461e59eeadce5efaf328f0.jpg', 'Exemplo do tema Smash the Cake'],
+      'K7': ['9ff32fc4b0b092dcb98eed2ef4ba74cb.jpg', 'Exemplo do tema Natal Mágico'],
+      'K8': ['3decdcd781019451abdb81ec4e2776ad.jpg', 'Exemplo do tema Fundo do Mar'],
+      'F1': ['aa327ff2ac79c0ef9dfd6a8285667fcd.jpg', 'Exemplo do tema Família Astronauta'],
+      'F2': ['b3c579bfbf5769d75fedc0fe581616e7.jpg', 'Exemplo do tema Família de Capa'],
+      'F3': ['2e703bf0fd882f3b3d235376634eedfc.jpg', 'Exemplo do tema Natal na Serra'],
+      'F4': ['e667df8441f2173a998f5204c7296e26.jpg', 'Exemplo do tema Família de Heróis'],
+      'F5': ['2f2e85f67b44c9f722fb7b6ca5b8ee0d.jpg', 'Exemplo do tema Piquenique Encantado'],
+      'F6': ['0684463e93ffb98e2f3ab8db0db8b63e.jpg', 'Exemplo do tema Família e Pet'],
+      'F7': ['78b7490e1a8a73795219107bf61fe33b.jpg', 'Exemplo do tema Família Real'],
+      'F8': ['ec0592477be22826598e9af3de7a9591.jpg', 'Exemplo do tema Viagem em Família'],
+      'M1': ['af0cee102d2e645947fcd278aadc1ca1.jpg', 'Exemplo do tema Restauração em Cores'],
+      'M2': ['76d20546226d85342fa8953aaef5d925.jpg', 'Exemplo do tema Retrato a Óleo'],
+      'M3': ['36d9e147e5bf3a0ba860502f943e3038.jpg', 'Exemplo do tema Reencontro'],
+      'M4': ['191cca0449b7e8d51eb6fbb3e67f6a06.jpg', 'Exemplo do tema Luz Eterna'],
+      'M5': ['22c71751e381ba6da72d7adafe5a3eef.jpg', 'Exemplo do tema Estúdio Clássico'],
+      'M6': ['575b60c4a3a10f1c99ba66219dd4f7a5.jpg', 'Exemplo do tema Amor Eterno'],
+      'M7': ['4eff6f0b73edc51058d953f2b1f0c5b1.jpg', 'Exemplo do tema Homenagem em Flores'],
+      'M8': ['ea5eed956b7141b10e34d055d8e8f00d.jpg', 'Exemplo do tema Sépia Nobre'],
+      // IMGS_EXTRA
+    };
+    const BEFX = {
+      'S1': 'be967318c80a5ee98a120724726ca1ae.jpg',
+      'S2': '334f486e626ca9d435d6ab7f92313421.jpg',
+      'S3': 'de411c980da9a34ba45818938370570b.jpg',
+      'S4': 'c6166735b1cbb1898cea1f14b25f097b.jpg',
+      'S5': '41aa3bac87fd575bcbcc9a7c63b11939.jpg',
+      'S6': 'c30669efd79087777f0ce4799d1a514f.jpg',
+      'S7': 'c96ba7972d3f554c0fd68b7383a1faa2.jpg',
+      'S8': '3a5928f19b20e5a2303f90d0a179122b.jpg',
+      'K1': '1463619aef1f7c3a0e9054403f2d6cbe.jpg',
+      'K2': '8d3383463b3d832ee0602a108f0e62f8.jpg',
+      'K3': '1a5612eab8c850003b777c014b7829ae.jpg',
+      'K4': '16b04b0e3d574e0b7209ea7e74f8d9ab.jpg',
+      'K5': '9eadf3f74d91b23c410c6692e33cd76a.jpg',
+      'K6': 'f0746c970d420a00a1d1be52cf094a2a.jpg',
+      'K7': 'acc3d68209d467b7378d323fccb3bd08.jpg',
+      'K8': '49d9a4a4b0ddf3cbde7cff1072bfe631.jpg',
+      'F1': '35b01c00ba090c4da4ca9e1c3a83faf1.jpg',
+      'F2': '11fe2347a4208df7282d931639de0ef8.jpg',
+      'F3': 'a1ac06e17118c01c5844a5252ea2cb6c.jpg',
+      'F4': '30b1e32797e27235d095836924f82e5f.jpg',
+      'F5': 'be08f5421f921dca6d7d977cb110cabc.jpg',
+      'F6': 'dd7b0718f6030b7151d73e1841332a6b.jpg',
+      'F7': '80b074af2d53b8ad64fc71932cbf87ab.jpg',
+      'F8': 'f104c6a770e205247921f5c2db0e35f2.jpg',
+      'M1': '2a4e16d50c7db9dd220c49bb413a0655.jpg',
+      'M2': '4782326e63d0b7e06dbe6995eaeec1a6.jpg',
+      'M3': '9c4eef2d8e0f2c2f6891a5b38a48bcfe.jpg',
+      'M4': 'ce7aa456fac5fc36c7ebfe0296ac6e26.jpg',
+      'M5': '0a66af2f46421c6318432ff25ae26cb9.jpg',
+      'M6': 'a29223827411f4bfe92b51b1c0c8a30b.jpg',
+      'M7': '3a2b7d8df80f998465b8a3479f8e876b.jpg',
+      'M8': '38a842636e43225f91183cc6660419f9.jpg',
+      // BEFORES_EXTRA
+    };
+    Object.assign(imgs, IMGX); Object.assign(befores, BEFX);
+    const colDefs = [{ id: 'ela', name: 'Para ela', tagline: 'Ensaios de capa de revista pra mulheres que querem brilhar.', themes }].concat(EXTRA);
+    const allThemes = [];
+    const BL = { ela: 'a selfie que ela mandou', s60: 'a selfie que ela mandou', kids: 'a foto que os pais mandaram', fam: 'a foto que a família mandou', mem: 'a foto antiga que a família guardava' };
+    colDefs.forEach((cd) => { cd.themes.forEach((t, j) => { t.num = String(j + 1).padStart(2, '0'); t.colName = cd.name; t.beforeLabel = BL[cd.id] || BL.ela; allThemes.push(t); }); });
+    allThemes.forEach((t, i) => { const m = imgs[t.n]; t.img = m ? m[0] : ''; t.alt = m ? m[1] : t.title; t.hasImg = !!m; t.noImg = !m; t.before = befores[t.n] || ''; t.hasBefore = !!befores[t.n]; t.noBefore = !befores[t.n]; t.open = () => this.setState({ sel: i }); });
+    // ===== Hero: frases rotativas =====
+    const ROT = [
+      ['uma capa de revista.', 'Capa de revista', 'ela'], ['Santorini sem sair de casa.', 'Viagem dos sonhos', 'ela'],
+      ['você nos anos 50.', 'Era de ouro', 'mem'], ['seu filho astronauta.', 'Sonho de criança', 'kids'],
+      ['o glamour de Hollywood.', 'Glamour 60+', 's60'], ['a família inteira reunida.', 'Família', 'fam'],
+      ['uma rainha do século XVIII.', 'Época histórica', 'mix'], ['a executiva que você é.', 'Corporativo', 'ela'],
+      ['seu universo paralelo.', 'Fantasia', 'mix'], ['um reencontro inesquecível.', 'Memória afetiva', 'mem'],
+      ['um conto de fadas real.', 'Conto de fadas', 'kids'], ['o mundo que você imaginar.', 'Infinitas possibilidades', 'mix']
+    ];
+    const hi = this.state.hi || 0, hprev = this.state.hprev;
+    const poolBy = {}; colDefs.forEach((cd) => { poolBy[cd.id] = cd.themes.filter((t) => t.hasImg).map((t) => t.img); });
+    const mixPool = [].concat(poolBy.ela || [], poolBy.s60 || [], poolBy.kids || [], poolBy.fam || []);
+    const useCount = {};
+    const rotPhrases = ROT.map((r, i) => {
+      const pool = r[2] === 'mix' ? mixPool : (poolBy[r[2]] || mixPool);
+      const k = useCount[r[2]] = (useCount[r[2]] || 0);
+      useCount[r[2]] = k + 3;
+      const step = r[2] === 'mix' ? 7 : 1;
+      const thumbs = [0, 1, 2].map((j) => ({ src: pool[((k + j) * step + i) % pool.length], d: (j * 60) + 'ms' }));
+      const words = r[0].split(' ').map((t, j) => ({ t, d: (j * 70) + 'ms' }));
+      return { words, tag: r[1], thumbs, cls: i === hi ? 'on' : (i === hprev ? 'out' : '') };
+    });
+    if (!this.rotH) this.rotH = { pause: (e) => { if (!e || e.pointerType === 'mouse') this._rotHover = true; }, resume: () => { this._rotHover = false; } };
+    const rotPause = this.rotH.pause, rotResume = this.rotH.resume;
+    // ===== Live grid (Destaques) =====
+    colDefs.forEach((cd) => cd.themes.forEach((t) => { t.colId = cd.id; }));
+    this._all = allThemes;
+    if (!this._feat0) {   // initial mix: a 60+ card in slot 2, no Memória
+      const by = {}; colDefs.forEach((cd) => { by[cd.id] = cd.themes.filter((t) => t.hasImg).map((t) => allThemes.indexOf(t)); });
+      const take = (id) => (by[id] && by[id].length ? by[id].shift() : undefined);
+      const f = []; ['ela', 's60', 'kids', 'fam', 's60', 'ela', 'fam', 'kids'].forEach((id) => { const v = take(id); if (v !== undefined) f.push(v); });
+      for (let i = 0; f.length < 8 && i < allThemes.length; i++) if (f.indexOf(i) < 0 && allThemes[i].colId !== 'mem') f.push(i);
+      this._feat0 = f;
+    }
+    const feat = this.bpFeat();
+    const pages = [{ id: 'live', name: 'Todas', tagline: 'Passe o mouse ou segure o dedo pra pausar a esteira.' }].concat(colDefs);
+    const pageThemes = pages.map((pg, p) => {
+      const src = p === 0 ? feat.map((i) => allThemes[i]) : pg.themes;
+      const ord = this.state.ord && this.state.ord[p];
+      return src.map((t, j) => Object.assign({}, t, {
+        ref: this.bpRef(p, j), ord: ord ? ord[j] : j, isFeat: p === 0, showNum: p !== 0,
+        cls: p === 0 && this.state.fresh === j ? 'bp-fresh' : ''
+      }));
+    });
+    this._lens = pageThemes.map((l) => l.length);
+    const colIdx = Math.min(this.state.col || 0, pages.length - 1);
+    const isLive = colIdx === 0;
+    if (!this.trackRef) this.trackRef = (el) => {
+      if (this._io) { this._io.disconnect(); this._io = null; }
+      this._track = el;
+      if (el && typeof window !== 'undefined' && 'IntersectionObserver' in window) {
+        this._io = new IntersectionObserver((es) => { this._inView = !!(es[0] && es[0].intersectionRatio >= 0.35); }, { threshold: [0, 0.35, 0.6, 1] });
+        this._io.observe(el);
+      } else this._inView = !!el;
+    };
+    const trackRef = this.trackRef;
+    const goCol = (i) => { const n = pages.length; this.setState({ col: ((i % n) + n) % n }); };
+    const onTrackScroll = (e) => {
+      const now = Date.now(), auto = now < (this._autoUntil || 0);
+      if (!auto) this._scrollAt = now;
+      const el = e.currentTarget; const j = Math.round(el.scrollLeft / (el.clientWidth + 24));
+      if (j !== this.state.col && j >= 0 && j < pages.length) { if (!auto) { this._manual = true; this._dwell = 0; } this.setState({ col: j }); }
+    };
+    const colPrev = () => goCol(colIdx - 1), colNext = () => goCol(colIdx + 1);
+    const cols = pages.map((cd, i) => ({ name: cd.name, themes: pageThemes[i], selected: i === colIdx ? 'true' : 'false', go: () => goCol(i), bg: i === colIdx ? '#7A1023' : '#FFFDF8', fg: i === colIdx ? '#FBF4E8' : '#7A1023', border: i === colIdx ? '1px solid #7A1023' : '1px solid #EAD9BF' }));
+    const colTagline = pages[colIdx].tagline;
+    // ===== Esteira (belt): continuous rows, list doubled for a seamless loop =====
+    const PXS = 95, ITEM = 260;   // speed in px/s at desktop card width (+gap)
+    const beltOf = (list, dir) => {
+      const one = list.map((t, j) => Object.assign({}, t, { hide: 'false', tab: '0', dupCls: '' }));
+      const two = list.map((t) => Object.assign({}, t, { hide: 'true', tab: '-1', dupCls: 'bp-dup' }));
+      return { dir, dur: Math.max(18, Math.round(list.length * ITEM / PXS)) + 's', items: one.concat(two) };
+    };
+    let beltRows;
+    if (colIdx === 0) {
+      const lists = colDefs.map((cd) => cd.themes.filter((t) => t.hasImg));
+      const rr = (from, to) => { const o = []; for (let r = from; r < to; r++) lists.forEach((l) => { if (l[r]) o.push(l[r]); }); return o; };
+      const a = rr(0, 4), b = rr(4, 8);
+      beltRows = [beltOf(a, ''), beltOf(b, 'rev')];
+    } else {
+      const l = colDefs[colIdx - 1].themes.filter((t) => t.hasImg);
+      beltRows = [beltOf(l.concat(l), '')];
+    }
+    const beltCount = colIdx === 0 ? (allThemes.filter((t) => t.hasImg).length + ' temas') : (colDefs[colIdx - 1].themes.length + ' temas de ' + colDefs[colIdx - 1].name);
+    const mqCls = this.state.sel !== undefined && this.state.sel !== null && this.state.sel >= 0 ? 'bp-paused' : '';
+    if (!this.liveH) this.liveH = {
+      enter: (e) => { if (!e || e.pointerType === 'mouse') this._hover = true; },
+      leave: (e) => { if (!e || e.pointerType === 'mouse') this._hover = false; },
+      tStart: () => { this._touching = true; this._touchAt = Date.now(); },
+      tEnd: () => { this._touching = false; this._touchAt = Date.now(); }
+    };
+    const liveEnter = this.liveH.enter, liveLeave = this.liveH.leave, liveTouchStart = this.liveH.tStart, liveTouchEnd = this.liveH.tEnd;
+    const selIdx = this.state.sel;
+    const showModal = selIdx !== undefined && selIdx !== null && selIdx >= 0;
+    const sel = showModal ? allThemes[selIdx] : allThemes[0];
+    const close = () => this.setState({ sel: -1 });
+    const goOffer = (e) => { if (e && e.preventDefault) e.preventDefault(); this._lastFocus = null; const pre = allThemes[this.state.sel]; if (pre) this.bpPick(pre.n, pre.title, true); this.setState({ sel: -1 }, () => { const o = document.getElementById('oferta'); if (o) { o.scrollIntoView({ behavior: 'smooth', block: 'start' }); const g = o.querySelector('[aria-current="true"]') || this._addEl; if (g) g.focus({ preventScroll: true }); } }); };
+    if (!this.dref) { this.dref = (el) => { if (el) { this._lastFocus = document.activeElement; document.body.style.overflow = 'hidden'; el.focus(); } else { document.body.style.overflow = ''; if (this._lastFocus && this._lastFocus.focus) this._lastFocus.focus(); } }; }
+    const dref = this.dref;
+    const onBackdrop = (e) => { if (e.target === e.currentTarget) close(); };
+    const prev = () => this.setState({ sel: (selIdx + allThemes.length - 1) % allThemes.length });
+    const next = () => this.setState({ sel: (selIdx + 1) % allThemes.length });
+    const onKey = (e) => {
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') prev(); else if (e.key === 'ArrowRight') next();
+      else if (e.key === 'Tab') { const f = e.currentTarget.querySelectorAll('button,a[href]'); const a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === a || document.activeElement === e.currentTarget)) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+    };
+    const WA = '55XXXXXXXXXXX'; // [WHATSAPP com DDD, só números]
+    const wa = (m) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
+    // Enquanto o WhatsApp não está pronto, os pedidos vão pelo Direct do Instagram.
+    // O texto do pedido é copiado e o Direct abre; a cliente só cola e envia.
+    const IG_DM = 'https://ig.me/m/bellaphoto.oficial';
+    const copyText = (t, okMsg) => {
+      const done = (ok) => this.setState({ msg: ok ? okMsg : 'Abrimos o Direct da @bellaphoto.oficial. Conte quais temas você escolheu e a gente monta com você.' });
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(() => done(true), () => done(false)); return; }
+        const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok);
+      } catch (e) { done(false); }
+    };
+    const giftText = 'Oi! Quero dar um vale-ensaio Bella Photo de presente (ensaio de 5 fotos). Pode me passar o orçamento?';
+    const giftHref = IG_DM;
+    const sendGift = () => copyText(giftText, 'Mensagem copiada! É só colar no Direct da @bellaphoto.oficial e enviar.');
+    // ===== Monte seu ensaio =====
+    const PRICE = 250, PER = 5;
+    const CUSTOM = { n: 'SM', title: 'Sua ideia', bg: '#F6DDE2', img: '', hasImg: false };
+    const pcol = Math.min(this.state.pcol || 0, colDefs.length - 1);
+    const catalog = colDefs[pcol].themes.concat([CUSTOM]);
+    const byId = {}; allThemes.concat([CUSTOM]).forEach((t) => { byId[t.n] = t; });
+    const pcols = colDefs.map((cd, i) => ({ name: cd.name, pressed: i === pcol ? 'true' : 'false', bg: i === pcol ? '#7A1023' : '#FFFFFF', fg: i === pcol ? '#FBF4E8' : '#7A1023', go: () => this.setState({ pcol: i }) }));
+    const st = this.state, rows = st.shoots, act = Math.min(st.act, rows.length - 1);
+    const lastT = st.last ? byId[st.last] : null;
+    if (!this.addRef) this.addRef = (el) => { this._addEl = el; };
+    const addRef = this.addRef;
+    const shoots = rows.map((row, s) => {
+      const filled = row.filter((x) => x !== null).length, empty = PER - filled;
+      const isActive = s === act, isFull = empty === 0, k = isActive ? st.k : -1;
+      const counts = {}; row.forEach((id) => { if (id) counts[id] = (counts[id] || 0) + 1; });
+      const slots = row.map((id, i) => {
+        const t = id ? byId[id] : null, isTarget = isActive && i === k;
+        return {
+          num: String(i + 1), isEmpty: !t, isCustom: id === 'SM', showX: !!t && isActive,
+          hasImg: !!(t && t.hasImg), img: t && t.hasImg ? t.img : '',
+          bg: t ? t.bg : (isTarget ? '#F6DDE2' : '#FFFDF8'),
+          border: t ? '2px solid transparent' : (isTarget ? '2px solid #7A1023' : '2px dashed #B8862F'),
+          numColor: isTarget ? '#7A1023' : '#8A6320',
+          current: isTarget ? 'true' : 'false',
+          aria: 'Ensaio ' + (s + 1) + ', foto ' + (i + 1) + ': ' + (t ? t.title + (isActive ? '. Toque para trocar' : '. Toque para editar este ensaio') : (isTarget ? 'vazia, próxima a preencher' : 'vazia. Toque para escolher')),
+          tap: () => this.bpSlot(s, i)
+        };
+      });
+      const target = k >= 0 ? k + 1 : 0;
+      const chips = isActive ? catalog.map((t) => {
+        const c = counts[t.n] || 0;
+        return {
+          title: t.title, bg: t.bg, img: t.img, hasImg: !!t.hasImg, noImg: !t.hasImg,
+          hasCount: c > 0, count: '×' + c,
+          ring: st.last === t.n ? '0 0 0 2px #7A1023' : 'none',
+          aria: t.title + (target ? ' na foto ' + target : '') + (c ? ' (já em ' + c + (c > 1 ? ' fotos)' : ' foto)') : ''),
+          pick: () => this.bpPick(t.n, t.title)
+        };
+      }) : [];
+      const nextS = rows.findIndex((r, j) => j !== s && r.indexOf(null) >= 0);
+      const fillTitle = lastT ? lastT.title : '';
+      return {
+        label: 'Ensaio ' + (s + 1), aria: 'Ensaio ' + (s + 1),
+        activateAria: 'Ensaio ' + (s + 1) + ', ' + filled + ' de 5 fotos com tema' + (isActive ? ' (editando)' : '. Toque para editar'),
+        activate: () => this.bpActivate(s),
+        progress: filled + '/' + PER + (isFull ? ' ✓' : ''),
+        pct: (filled / PER * 100) + '%',
+        barColor: isFull ? '#7A1023' : '#B8862F', progColor: isFull ? '#7A1023' : '#8A6320',
+        border: isActive ? '2px solid #7A1023' : '1px solid #EAD9BF', bg: isActive ? '#FFFDF8' : '#FBF4E8',
+        canRemove: rows.length > 1, removeAria: 'Remover ensaio ' + (s + 1), remove: () => this.bpRemove(s),
+        slots, chips,
+        showPalette: isActive && !isFull,
+        prompt: target ? 'Escolha o tema da foto ' + target + ':' : 'Escolha o tema:',
+        showFillRest: isActive && !isFull && !!lastT,
+        fillRestLabel: empty === PER ? 'Usar ' + fillTitle + ' nas 5 fotos' : 'Completar ' + (empty === 1 ? 'a última' : 'as ' + empty + ' vazias') + ' com ' + fillTitle,
+        fillRest: () => this.bpFillRest(s, fillTitle),
+        showDone: isActive && isFull, hasNext: isActive && isFull && nextS >= 0,
+        nextLabel: 'Montar o ensaio ' + (nextS + 1), goNext: () => this.bpActivate(nextS)
+      };
+    });
+    const nShoots = rows.length, nPhotos = nShoots * PER;
+    const pending = rows.reduce((a, r) => a + r.filter((x) => x === null).length, 0);
+    const hasPending = pending > 0;
+    const hasCustom = rows.some((r) => r.indexOf('SM') >= 0);
+    const countLine = nShoots + (nShoots > 1 ? ' ensaios' : ' ensaio') + ' · ' + nPhotos + ' fotos';
+    const filledN = rows.reduce((a, r) => a + r.filter((x) => x !== null).length, 0);
+    const sumCount = filledN + ' de ' + nPhotos + ' fotos com tema' + (nShoots > 1 ? ' · ' + nShoots + ' ensaios' : '');
+    const sumShort = filledN + '/' + nPhotos + ' fotos';
+    const sumPct = Math.round(filledN / Math.max(1, nPhotos) * 100) + '%';
+    const totalLabel = pending ? 'Seu ensaio, suas ideias' : 'Pronto pro seu orçamento';
+    const pendingNote = pending + (pending > 1 ? ' fotos sem tema' : ' foto sem tema') + ': tudo bem, a gente escolhe com você no Direct.';
+    const custom = st.custom;
+    const onCustom = (e) => this.setState({ custom: String((e.target && e.target.value) || '').slice(0, 280) });
+    if (!this.dreamRef) this.dreamRef = (el) => { this._dream = el; };
+    const dreamRef = this.dreamRef;
+    const IDEAS = ['Rainha num baile em Versalhes', 'Surfando ondas gigantes no Havaí', 'Capa de revista em Nova York nos anos 80', 'Guerreira num reino de gelo', 'Piloto de Fórmula 1 no pódio', 'Bailarina num palco em Paris', 'Tomando chá na Lua', 'Minha família como realeza medieval', 'Estrela de cinema no tapete vermelho', 'Sereia num recife de corais'];
+    const setDream = (t) => {
+      const el = this._dream; if (el) { el.value = t; try { el.focus(); el.setSelectionRange(t.length, t.length); } catch (e) {} }
+      this.setState({ custom: t.slice(0, 280), msg: 'Inspiração escolhida. Ajuste do seu jeito e toque em "Colocar minha ideia no ensaio".' });
+    };
+    const dreamIdeas = IDEAS.map((label) => ({ label, use: () => setDream(label) }));
+    const dreamTicker = IDEAS.concat(IDEAS).map((label) => ({ label }));
+    const useDream = () => {
+      const el = this._dream; const txt = String((el && el.value) || this.state.custom || '').trim();
+      if (!txt) { this.setState({ msg: 'Escreva sua ideia (ou toque numa inspiração) e depois toque no botão.' }); if (el) el.focus(); return; }
+      if (txt !== this.state.custom) this.setState({ custom: txt.slice(0, 280) });
+      this.bpPick('SM', 'Sua ideia', true);
+    };
+    const customShow = String(this.state.custom || '').trim() || 'descreva no campo acima';
+    const addShoot = () => this.bpAdd();
+    const msg = st.msg;
+    const WL = ['Oi! Quero montar meu ensaio Bella Photo na Black Friday.', ''];
+    rows.forEach((r, s) => {
+      WL.push('*Ensaio ' + (s + 1) + '* (5 fotos)');
+      r.forEach((id, i) => WL.push('Foto ' + (i + 1) + ': ' + (id ? byId[id].title : 'A definir')));
+      WL.push('');
+    });
+    if (hasCustom) WL.push('Minha ideia: ' + (custom.trim() || 'vou descrever aqui'), '');
+    WL.push('*Resumo: ' + countLine + '*');
+    WL.push('Pode me passar o orçamento e como envio minha selfie?');
+    const orderText = WL.join('\n').replace(/\*/g, '');
+    const waHref = IG_DM;
+    const sendOrder = () => copyText(orderText, 'Pedido copiado! Abrimos o Direct da @bellaphoto.oficial: é só colar e enviar que a gente te passa o orçamento.');
+    const ba = { before: befores['01'], after: imgs['01'][0], alt: imgs['01'][1] };
+    const qa = [
+      ['As fotos ficam parecidas comigo de verdade?', 'Sim. Usamos seu rosto como base e revisamos cada foto à mão. Cada foto passa pela revisão da nossa equipe antes de chegar até você.'],
+      ['Que tipo de selfie eu preciso mandar?', 'Uma foto de frente, com o rosto bem iluminado (luz de janela é perfeita), sem óculos escuros e sem filtro. Mandamos um guia rápido depois da compra e, se a foto não servir, a gente te ajuda a tirar outra.'],
+      ['Em quanto tempo recebo meu ensaio?', 'Em até 1 hora, pelo Direct do Instagram e por e-mail, em alta resolução. Dá tempo até pra presente de última hora.'],
+      ['Posso pedir um tema que não está na lista?', 'Pode e deve! O tema sob medida entra no seu ensaio como qualquer outro, sem custo extra. É só descrever a cena aqui no montador ou no Direct.'],
+      ['Minha selfie fica segura?', 'Sua foto é usada só pra criar o seu ensaio e é apagada depois da entrega final. Nunca usamos sua imagem em divulgação sem a sua autorização.'],
+      ['Posso misturar temas no mesmo ensaio?', 'Pode. Cada ensaio tem 5 fotos e você escolhe o tema de cada uma: tudo igual ou tudo diferente.'],
+      ['E se eu quiser mais de 5 fotos?', 'É só adicionar outro ensaio. Cada ensaio a mais são mais 5 fotos, com temas também à sua escolha. O orçamento sai no Direct.'],
+      ['Como eu pago e faço o pedido?', 'Você monta o ensaio aqui na página e clica em enviar: o pedido é copiado e abre o Direct da @bellaphoto.oficial no Instagram, é só colar e mandar. A gente confirma os temas com você e você paga por Pix ou cartão. Depois é só mandar a selfie.'],
+      ['As fotos são feitas com inteligência artificial?', 'Sim, usamos inteligência artificial a partir da sua selfie. Mas quem aprova é gente: nossa equipe revisa cada foto à mão antes de chegar até você.'],
+      ['Posso fazer o ensaio de outra pessoa?', 'Só com a autorização dela. Pra presentear sem estragar a surpresa, use o vale-ensaio: a pessoa manda a própria selfie quando quiser. Pra homenagear quem já partiu, conte a história no Direct: cuidamos com todo o respeito.']
+    ];
+    const faqs = qa.map((x, i) => ({ pid: 'faq-' + i, q: x[0], a: x[1], open: this.state.open === i, sign: this.state.open === i ? '−' : '+', toggle: () => this.setState({ open: this.state.open === i ? -1 : i }) }));
+    const vids = [
+      { src: 'bd260798917a1ca5724678c8675b43a1.mp4', poster: 'b25d6a19092b21bbb1335145581dda29.jpg', badge: 'Modelo oficial da casa', aria: 'O gato-modelo da Bella Photo, de camisa florida, piscando e inclinando a cabeça' },
+      { src: '812fa78ebcbbda6b5bb61687b39b1e92.mp4', poster: '797c2a02a87a5b706bb6d9d811a8841e.jpg', badge: 'Mandando a selfie', aria: 'O gato da Bella Photo segurando o celular com as patinhas e tirando uma selfie, com uma piscadinha' },
+      { src: '75b93beb3284f08f8372817acd8a0cbf.mp4', poster: '45af479237012be5d1eeacfe30364180.jpg', badge: 'Missão espacial', aria: 'O gato da Bella Photo vestido de astronauta, flutuando no espaço' },
+      { src: '26ff0fc024f48937399e354f31222b52.mp4', poster: '6d75f0e66dcc0da970f5a98c15f1d0ad.jpg', badge: 'Rei da pista', aria: 'O gato da Bella Photo dançando na frente de um castelo iluminado com fogos de artifício' }
+    ];
+    const vi = (this.state.vi || 0) % vids.length;
+    const vid = vids[vi];
+    const vdots = vids.map((x, i) => ({ w: i === vi ? '24px' : '8px', bg: i === vi ? '#7A1023' : 'rgba(122,16,35,0.3)' }));
+    const vnext = () => { const el = this._vel; if (vids.length === 1) { if (el) { el.currentTime = 0; const p = el.play(); if (p && p.catch) p.catch(() => {}); } return; } this.setState({ vi: (vi + 1) % vids.length }); };
+    if (!this.vref) {
+      this.vref = (el) => {
+        if (this._vOff) { this._vOff(); this._vOff = null; }
+        this._vel = el;
+        if (!el) return;
+        el.muted = true; el.defaultMuted = true;
+        el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', '');
+        const rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+        if (rm && rm.matches) { el.autoplay = false; el.removeAttribute('autoplay'); el.pause(); }
+        const tryPlay = () => {
+          if (this._userPaused || (rm && rm.matches) || !el.isConnected || !el.paused) return;
+          el.muted = true;
+          const p = el.play(); if (p && p.catch) p.catch(() => {});
+        };
+        const onVis = () => { if (!document.hidden) tryPlay(); };
+        const onGesture = (e) => { if (e && e.target && e.target.closest && e.target.closest('[data-vtoggle]')) return; tryPlay(); };
+        const gestureOff = () => { window.removeEventListener('touchstart', onGesture); window.removeEventListener('pointerdown', onGesture); };
+        const onPlay = () => { gestureOff(); if (!this.state.vPlaying) this.setState({ vPlaying: true }); };
+        const onPause = () => { if (!el.ended && this.state.vPlaying) this.setState({ vPlaying: false }); };
+        el.addEventListener('loadeddata', tryPlay);
+        el.addEventListener('canplay', tryPlay);
+        el.addEventListener('playing', onPlay);
+        el.addEventListener('pause', onPause);
+        const onEmptied = () => { if (el.paused && this.state.vPlaying) this.setState({ vPlaying: false }); };
+        el.addEventListener('emptied', onEmptied);
+        document.addEventListener('visibilitychange', onVis);
+        window.addEventListener('touchstart', onGesture, { passive: true });
+        window.addEventListener('pointerdown', onGesture, { passive: true });
+        let io = null;
+        if ('IntersectionObserver' in window) { io = new IntersectionObserver((es) => { if (es[0] && es[0].isIntersecting) tryPlay(); }, { threshold: 0.2 }); io.observe(el); }
+        tryPlay();
+        this._vOff = () => {
+          el.removeEventListener('loadeddata', tryPlay); el.removeEventListener('canplay', tryPlay);
+          el.removeEventListener('playing', onPlay); el.removeEventListener('pause', onPause); el.removeEventListener('emptied', onEmptied);
+          document.removeEventListener('visibilitychange', onVis); gestureOff(); if (io) io.disconnect();
+        };
+      };
+    }
+    const vref = this.vref;
+    if (!this.heroRef) this.heroRef = (el) => {
+      if (this._hOff) { this._hOff(); this._hOff = null; }
+      if (!el) return;
+      el.muted = true; el.defaultMuted = true; el.loop = true;
+      el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', '');
+      const rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      if (rm && rm.matches) { el.autoplay = false; el.removeAttribute('autoplay'); el.pause(); return; }
+      const play = () => { if (!el.isConnected || !el.paused || document.hidden) return; el.muted = true; const p = el.play(); if (p && p.catch) p.catch(() => {}); };
+      const onVis = () => { if (!document.hidden) play(); };
+      const onGesture = () => play();
+      el.addEventListener('loadeddata', play); el.addEventListener('canplay', play);
+      document.addEventListener('visibilitychange', onVis);
+      window.addEventListener('touchstart', onGesture, { passive: true });
+      window.addEventListener('pointerdown', onGesture, { passive: true });
+      let io = null;
+      if ('IntersectionObserver' in window) { io = new IntersectionObserver((es) => { if (es[0] && es[0].isIntersecting) play(); }, { threshold: 0.2 }); io.observe(el); }
+      play();
+      this._hOff = () => {
+        el.removeEventListener('loadeddata', play); el.removeEventListener('canplay', play);
+        document.removeEventListener('visibilitychange', onVis);
+        window.removeEventListener('touchstart', onGesture); window.removeEventListener('pointerdown', onGesture);
+        if (io) io.disconnect();
+      };
+    };
+    const heroRef = this.heroRef;
+    const toggleVideo = () => { const el = this._vel; if (!el) return; if (el.paused) { this._userPaused = false; el.muted = true; const p = el.play(); if (p && p.catch) p.catch(() => {}); } else { this._userPaused = true; el.pause(); } };
+    const vPlaying = !!this.state.vPlaying;
+    const vStopped = !vPlaying;
+    const vLabel = vPlaying ? 'Pausar vídeo' : 'Reproduzir vídeo';
+    return { themes, faqs, showModal, sel, close, prev, next, goOffer, dref, onKey, onBackdrop, giftHref, ba, vref, vid, vdots, vnext, toggleVideo, vPlaying, vStopped, vLabel, ideaGroups, cols, colTagline, colPrev, colNext, trackRef, onTrackScroll, pcols, shoots, addShoot, addRef, hasCustom, custom, onCustom, countLine, totalLabel, hasPending, pendingNote, waHref, msg, liveEnter, liveLeave, liveTouchStart, liveTouchEnd, isLive, rows: beltRows, beltCount, mqCls, heroRef, sendOrder, sendGift, dreamRef, dreamIdeas, dreamTicker, useDream, customShow, rotPhrases, rotPause, rotResume, sumCount, sumShort, sumPct };
+  }
+}
+
+window.__dcMount(Component);
+}
+</script>
+</body>
+</html>
